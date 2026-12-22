@@ -1,0 +1,56 @@
+% !TeX root = ../counting-coloring.tex
+\section{Implementation and finite tests}\label{sec:implementation}
+For ordinary colorings, \texttt{research/general\_lfp.py}
+uses rational arithmetic and tries
+increasing depths up to \eqref{eq:depth} at each radius. For the
+initial bounds it uses the actual degree $\Delta(G)$ in place of
+$D$ and takes $s_*=q-\Delta(G)$. This strengthens the elementary
+bounds while the response argument can still use $D$.
+For an unpinned graph it uses the exact marginal $1/q$ by symmetry.
+Colors unused by the pins are interchangeable, so it suffices to
+compute their interval once per call.
+The code keeps the homogeneous constraints \eqref{eq:prefix}.
+Writing $f=(N_{\xi,a})_\xi$ and $g=(N_\xi)_\xi$, it adds
+$g\cdot z\le 1$ and maximizes each of $f\cdot z$ and
+$(2g-f)\cdot z$. Both optima are attained at equality by scaling.
+The first gives the upper bound and two minus the second gives
+the lower bound. The helper \texttt{lfp\_count.py} uses exact
+simplex with Bland's rule and checks primal and dual solutions.
+For fixed $D,q,R$ the number of possible bases is bounded by a
+constant. Large instances can still be impractical.
+
+The test \texttt{research/check\_general\_lfp.py} compared
+depths zero to two with direct enumeration on all $76$ labeled
+graphs on zero to four vertices, using $q=\max(3,1+\Delta(G))$.
+All $228$ intervals enclosed the true count and were nested.
+Five adaptive examples were also checked.
+
+\smallskip
+\noindent\emph{Example.}
+The five-cycle has $30$ proper $3$-colorings. At radius two the
+intervals and their certified relative gaps are as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{crrr}
+\hline
+Depth & $Z_-$ & $Z_+$ & $Z_+/Z_- - 1$ \\
+\hline
+0 & $3$ & $62208$ & $20735$ \\
+1 & $3456/175$ & $1152/25$ & $4/3$ \\
+2 & $972000/35263$ & $486000/15041$ & $5181/30082$ \\
+3 & $39424320/1331911$ & $19712160/649757$ & $32397/1299514$ \\
+\hline
+\end{tabular}
+\end{center}
+For $\eps=1/10$ the depth-two gap is still larger than $\eps$.
+At depth three the gap is less than $\eps$, so the algorithm
+returns $19712160/649757$ without using the exact count.
+A separate test capped the depth at one on the six-cycle with
+$q=3$ and $\eps=1/10$. The radius increased to four, returning
+the exact count $66$.
+
+The command \texttt{make check} repeats the counts and the sphere
+example in Section~\ref{sec:end}. These finite tests verify enclosure
+on the indicated instances. The arithmetic certificates concern only
+the two stated inequalities. The analytical reduction requires the
+proofs in Sections~\ref{sec:algorithm}--\ref{sec:inverse}.

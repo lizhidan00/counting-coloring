@@ -1,0 +1,307 @@
+% !TeX root = ../counting-coloring.tex
+\section{Counting from uniform conditional responses}\label{sec:algorithm}
+The algorithm estimates a sequence of one-site conditional probabilities.
+We first specify the family of list instances needed to handle the pins.
+Our main analytic assertion is Theorem~\ref{thm:response}, proved in
+Section~\ref{sec:inverse}.
+
+\subsection{List instances and conditional responses}
+Fix a degree bound $D$, an integer $q\le 2D$ and a constant $0<r\le1$.
+Put $s=rD$ and assume $s>1$. For $i\in V$ write $N(i)$ for its
+open neighborhood, $N[i]=N(i)\cup\{i\}$ and $d_i=|N(i)|$.
+An admissible instance $\Gamma=(G,(L_v)_{v\in V})$ satisfies
+\[
+  \Delta(G)\le D,\qquad L_v\subseteq[q],\qquad |L_v|-d_v\ge s
+  \quad (v\in V).
+\]
+Write $Z(\Gamma)$ for the number of proper list colorings, which
+must use a color in $L_v$ at each $v$. Thus $Z(\Gamma)=Z(G,q)$
+when every list is $[q]$.
+Any locally proper list assignment on a subset extends greedily.
+Absorbing such a pinning into the lists means deleting the pinned
+vertices and removing the colors they use from their free neighbors.
+Each lost color costs at least one incident edge, so the slack
+condition persists. Deleting vertices or edges alone also preserves it.
+
+For the uniform proper list-coloring law $\mu$ and $X\sim\mu$, write
+\[
+ k_v(X)=|L_v\setminus\{X_i:i\sim v\}|,\qquad K_v=\E_\mu k_v/D,
+ \qquad p_v(c)=\mu(X_v=c).
+\]
+In particular $r\le K_v\le 2$. Lower-case $k_v$ is a count, and
+upper-case $K_v$ is its scaled mean. Denote by $P_i$ conditional
+expectation off $i$, by $D_i=I-P_i$ the centered site projection
+and by $\mathcal L=\sum_i D_i$ the positive heat-bath generator.
+Function norms and inner products are in the current probability law
+unless specified. In the notation of \cite[Condition~1.2]{B} take
+the ratio parameter to be $2/r$, since $s\ge q/(2/r)$.
+For $rD\ge s_0(2/r)$, \cite[Theorem~3.1]{B} gives, with
+$B=a_{2/r}$ independent of the graph and all pins,
+\begin{equation}\label{eq:pi}
+ \Var_\mu f\le B\sum_i\norm{D_i f}^2.
+\end{equation}
+Here $\|D_i f\|^2=\E_\mu\Var_\mu(f\mid X_{V\setminus\{i\}})$.
+Each site updates at rate one, so there is no factor $1/n$.
+We write $\sigma$ and $X$ interchangeably for a random coloring.
+
+Write $d_{\rm Ham}(x,y)=|\{i:x_i\ne y_i\}|$. For any real function
+$g$ satisfying $|g(x)-g(y)|\le d_{\rm Ham}(x,y)$,
+define the response at an allowed color by
+\[
+ R_v(c)=\E_\mu[g\mid X_v=c]-\E_\mu g.
+\]
+For a missing color set $R_v(c)=p_v(c)=0$. Any function of this
+Lipschitz constant on legal tuples extends to all tuples by taking
+$\min_x(g(x)+d_{\rm Ham}(x,y))$ over its original domain.
+For every allowed color
+\begin{equation}\label{eq:margin}
+ \frac{\exp(-1/r)}{2D}\le
+ b_0:=\frac1q\left(\frac{s}{s+1}\right)^D
+ \le p_v(c)\le 1/s.
+\end{equation}
+Indeed, in the law with $v$ deleted each neighbor has at least
+$s+1$ choices conditionally on all other spins. Successive
+avoidance of $c$ therefore costs a factor at most $(1+1/s)^D$.
+There are at most $q$ extensions at $v$. The upper bound follows
+by conditioning off $v$ in the original law.
+
+\begin{theorem}[Uniform conditional responses]\label{thm:response}
+For $r=11/25$ there exist constants $C\ge1$ and $D_0$ such that
+for every $D\ge D_0$, $q\le 2D$ and admissible list instance,
+\[
+   \max_{v,\,c\in L_v}|R_v(c)|\le C
+\]
+for every one-Lipschitz test $g$ in Hamming distance.
+The same constant works after every feasible pinning.
+\end{theorem}
+
+\subsection{From responses to a distant sphere}
+Suppose that $|R_v(c)|\le C$ for every instance, site, allowed color
+and test above, with $C\ge1$. A locally proper pinning $\tau$ can
+always be extended by the slack assumption. Denote the conditional
+law by $\mu^\tau$. Distances are taken in the original graph,
+even after pinning. For a free root $v$, compare the two laws
+with $v$ pinned at two allowed colors and all other pins unchanged.
+On the residual list graph, the two expectations of any
+one-Lipschitz test differ by at most $2C$, using the parent in
+which $v$ is free. By finite transport duality there is a coupling
+of expected Hamming distance at most $C_0=2C$, including the
+coordinate $v$.
+
+Here is a proof of the sphere estimate in the form we need,
+following \cite[Theorem~12]{C}. Let $W(R)$ be the supremum,
+over these comparisons and over admissible instances, of the
+minimum expected Hamming distance restricted to sites at distance
+at least $R$ from the changed pin. We may use any ambient graph of
+degree at most $D$ containing the instance as a subgraph, so that
+further deletions preserve the distance convention.
+Certainly $W(R)\le C_0$. Set $l=\lceil 2C_0\rceil$.
+When $R>l$, in a full Hamming coupling of cost at most $C_0$ one
+of the spheres of radii $1,\ldots,l$ has expected discrepancy at
+most $1/2$. Retain the coupled values on that sphere. Conditional
+on them, the free exterior has a law independent of the root pin.
+To compare the two exterior laws, change one differing sphere
+value at a time. Delete constraints internal to the sphere and
+discard the interior first. This preserves the two exterior laws,
+and every intermediate pinning now extends greedily. The extra
+pins common to both laws can be absorbed into the lists. The
+target sites lie at distance at least $R-l$ from each changed
+sphere site. The triangle inequality for transport on the target,
+followed by averaging and resampling conditionally, yields
+$W(R)\le W(R-l)/2$. Thus $W(R)\le C_0 2^{-\lfloor(R-1)/l\rfloor}$.
+
+Let $S$ be the free sites at distance exactly $R\ge2$ from $v$,
+$m=|S|$, and $H_m=\sum_{j=1}^m1/j$ with $H_0=0$.
+Averaging the second root color under its true law and using
+convexity of total variation gives, for every allowed $a$,
+\begin{equation}\label{eq:influence}
+ \sum_{i\in S}\TV(\mu_i^{\tau,v=a},\mu_i^\tau)
+ \le\delta_R:= C_0 2^{-\lfloor(R-1)/l\rfloor}.
+\end{equation}
+Here $\TV$ is half the $\ell^1$ distance. This applies after any
+further feasible pins on $S$, with those sites omitted.
+
+\subsection{A criterion for the recursion}
+Choose any rational lower bound $s_*\ge s$ on the slack that
+is preserved throughout the recursion. For ordinary colorings
+we use $s_*=q-D$, assuming $q\ge D+s$. Set
+\[
+   b_*=\frac1q\left(\frac{s_*}{s_*+1}\right)^D,\qquad
+   B_{\rm alg}=\frac{1}{s_* b_*}.
+\]
+The proof of \eqref{eq:margin} gives $b_*\le p_v(c)\le 1/s_*$
+on each allowed color. The uniform response estimate may use the
+weaker slack $s$.
+
+\begin{proposition}[Sphere program]\label{thm:shell}
+For fixed $D,q,s_*$, suppose \eqref{eq:influence} holds after every
+feasible pinning for a fixed radius $R\ge2$ satisfying
+\begin{equation}\label{eq:criterion}
+                 8B_{\rm alg}\delta_R H_{D^R}\le1.
+\end{equation}
+Then the sphere program yields an FPTAS for the number of proper
+list colorings, with the one-sided guarantee of Theorem~\ref{thm:general}.
+\end{proposition}
+Under the uniform response bound such a radius exists because
+$H_{D^R}\le 1+R\log D$ and $\delta_R$ decays exponentially.
+The algorithm need not know a working radius in advance.
+
+\subsection{The program}
+A call with arguments $(v,\tau,R,d)$ returns an interval for each
+coordinate of the law of $X_v$ conditional on $\tau$. The root $v$
+is free and $d$ denotes the remaining recursion depth. The distance
+used to define a sphere is always measured before imposing $\tau$.
+
+A depth-zero call returns $[b_*,1/s_*]$ on the allowed colors and
+$[0,0]$ on the others. At positive depth enumerate all list assignments
+$\xi$ on $S$ compatible with $\tau$ and locally proper together
+with it. For the free vertices strictly inside distance $R$, count
+by enumeration the completions $N_{\xi,a}$ with $v=a$, and set
+$N_\xi=\sum_a N_{\xi,a}$. All incident constraints with the fixed
+vertices are included. Each $N_\xi>0$. If $S$ is empty this gives
+the exact root marginal without recursion.
+
+No edge runs from the free interior to the free exterior. Hence
+for an unknown nonnegative vector $z$, representing normalized
+exterior completion counts, the root marginal and the sphere law are
+\begin{equation}\label{eq:shell}
+ p_a(z)=\frac{\sum_\xi z_\xi N_{\xi,a}}{\sum_\xi z_\xi N_\xi},
+ \qquad Q_z(\xi)=\frac{z_\xi N_\xi}{\sum_\zeta z_\zeta N_\zeta}.
+\end{equation}
+We impose $\sum_\xi z_\xi=1$ and $z\ge0$. For each partial
+assignment $h$ on any proper subset of $S$ that extends to a
+listed state, and each remaining $i\in S$, recurse at $i$ with
+pins $\tau\cup h$ and one less level. The root $v$ stays free.
+Thus the child estimates the actual sphere conditional marginal,
+averaged over all interior completions.
+For its returned interval $[l_c,u_c]$ at color $c$ impose
+\begin{equation}\label{eq:prefix}
+ l_c\sum_{\xi\supset h}z_\xi N_\xi
+ \le\sum_{\xi\supset h,\ \xi_i=c} z_\xi N_\xi
+ \le u_c\sum_{\xi\supset h}z_\xi N_\xi .
+\end{equation}
+Take the extrema of $p_a(z)$ and intersect the resulting intervals
+with the depth-zero bounds. For the true exterior vector, the middle sum in
+\eqref{eq:prefix} divided by the common prefix mass is
+$\mu_i^{\tau\cup h}(c)$. Each positive-mass constraint therefore holds
+by the child enclosure, and a zero-mass constraint holds with equality.
+This proves inductively that the true vector is feasible at every depth. This is one linear-fractional program per
+extremum. Equivalently one can optimize in the variables $Q_z$
+directly, with objective $\sum_\xi Q_z(\xi)N_{\xi,a}/N_\xi$.
+
+\subsection{Why the intervals contract}
+\begin{proof}[Proof of Proposition~\ref{thm:shell}]
+Suppose the child intervals have relative error at most $e$, meaning
+every candidate coordinate differs from the true one by at most
+$e$ times the true value. This includes exact zeros. Initially take
+$e=B_{\rm alg}$, which may exceed one. Fix any feasible $z$ and reveal a
+sample from $Q=Q_z$ in an independent uniformly random order.
+All random choices here are for analysis only. At a revealed prefix
+$h$ having positive $Q$-mass let $f(h)=\mu_v^{\tau\cup h}(a)$
+for an allowed root color $a$. Since $R\ge2$, all such prefixes
+leave $a$ allowed and $f(h)>0$.
+
+For a possible next site $i$, let $p_c$ be its true law given the
+prefix, $p_c^a$ its law with the additional pin $v=a$, and $y_c$
+its conditional law under $Q$. The constraints give
+$|y_c/p_c-1|\le e$ on the support, with $y_c=0$ off it.
+Bayes' rule and normalization give the exact difference
+\begin{align*}
+ \frac{\E_Q[f(h\cup\{i=\xi_i\})\mid h]}{f(h)}-1
+ &=\sum_{c:p_c>0} y_c\frac{p_c^a}{p_c}-1\\
+ &=\sum_{c:p_c>0}\left(\frac{y_c}{p_c}-1\right)(p_c^a-p_c).
+\end{align*}
+Its absolute value is at most $2e\,\TV(p^a,p)$. Conditional on the ordered
+prefix, the next site is uniform among the $k$ remaining sites because
+the reveal order is independent of the sample. Averaging gives a conditional relative drift at most
+$2e\delta_R/k$ by \eqref{eq:influence}. By \eqref{eq:criterion}
+these bounds are at most $1/4$ when $e\le B_{\rm alg}$. Iterating conditional
+expectations bounds the final mean divided by $f(\varnothing)$
+between $\prod_{k=1}^m(1-2e\delta_R/k)$ and
+$\prod_{k=1}^m(1+2e\delta_R/k)$. At a complete prefix
+$f(\xi)=N_{\xi,a}/N_\xi$, so the final mean is exactly $p_a(z)$.
+The lower product is at least $1-2e\delta_R H_m$. Consequently
+\begin{equation}\label{eq:drift}
+ \left|\frac{p_a(z)}{\mu_v^\tau(a)}-1\right|
+ \le \exp(2e\delta_R H_m)-1
+ \le4e\delta_R H_m\le e/2,
+\end{equation}
+using $m\le D^R$ and $B_{\rm alg}\ge1$. This holds for both extrema.
+It also explains why summing the individual influence bounds without
+conditioning on the revealed prefix would be insufficient.
+
+\smallskip
+\noindent\emph{From marginal intervals to a count.}
+Greedily choose a full list coloring $\sigma$ in vertex order
+$v_1,\ldots,v_n$ and let $\tau_j$ fix its first $j$ entries.
+For each $j$ let $[l_j,u_j]$ be the interval at $v_j$ for color
+$\sigma_{v_j}$ given $\tau_{j-1}$. Uniformity and the chain rule give
+\[
+ \frac{1}{Z(\Gamma)}
+   =\prod_{j=1}^n\mu_{v_j}^{\tau_{j-1}}(\sigma_{v_j}),
+ \qquad
+ Z_-:=\prod_{j=1}^n u_j^{-1}\le Z(\Gamma)\le
+ Z_+:=\prod_{j=1}^n l_j^{-1}.
+\]
+For a working radius \eqref{eq:drift} halves the error at every
+level, so we use $\widehat Z=Z_+$ at depth
+\begin{equation}\label{eq:depth}
+    d_{\max}=\lceil\log_2(4B_{\rm alg}n/\eps)\rceil\qquad (n\ge1).
+\end{equation}
+For each marginal $p$ and its lower endpoint $l$ we have
+$1-\eps/(4n)\le l/p\le 1$. Thus the log overestimate
+is at most $-n\log(1-\eps/(4n))\le\eps/2$.
+By concavity $\log(1+\eps)\ge\eps\log 2>\eps/2$, so the required
+one-sided bound follows.
+
+\smallskip
+\noindent\emph{Bit complexity.}
+The number of recursive calls per node is at most
+$m(q+1)^m$, and the interior and program sizes are bounded by
+constants depending only on $q,D,R$. Child depth always
+decreases, including when $h$ is empty. With rational inputs each feasible set in the $Q_z$ variables is
+a compact polytope of bounded dimension and bounded row count.
+Every distribution on the listed states is represented by taking
+$z_\xi\propto Q(\xi)/N_\xi$. Enumerate full-rank active sets,
+solve by determinants, discard infeasible solutions and optimize
+over the remaining vertices. Clearing row denominators and taking
+determinants increases the maximum bit length $b$ of the child
+endpoints to at most $K(b+1)$ for a constant $K=K(D,q,R)$.
+Over logarithmic depth this is polynomial, as are the number of
+calls and the cost of forming the product. Return one for the empty graph.
+
+\smallskip
+\noindent\emph{Finding the radius.}
+To avoid knowing $C$ or $R$, try successive radii starting at two.
+For each radius compute $Z_-,Z_+$ at depth \eqref{eq:depth}.
+As soon as $Z_+\le(1+\eps)Z_-$, return $Z_+$. This test only
+uses the computed bounds. Each interval encloses the truth even for an unsuccessful
+radius. At a radius satisfying \eqref{eq:criterion}, the logarithm of
+$Z_+/Z_-$ is at most
+$n\log((1+x)/(1-x))$ with $x=\eps/(4n)$.
+This is at most $2nx/(1-x^2)\le8\eps/15<\log(1+\eps)$.
+The search therefore uses only a bounded number of radii. One can
+also test every smaller positive depth before the stated depth for
+each radius. The same proof applies, since the stopping test uses
+only enclosure. If $R\ge n$, the spheres are empty and the answer
+is exact, irrespective of any influence bound.
+\end{proof}
+
+\begin{proof}[Derivation of Theorem~\ref{thm:general} from Theorem~\ref{thm:response}]
+For $36D/25\le q\le 2D$ take $L_v=[q]$ at each site.
+Then $q-d_v\ge 11D/25$ and Theorem~\ref{thm:response} supplies
+the hypothesis of Proposition~\ref{thm:shell}. If $q>2D$, increase
+the degree bound to $D'=\lceil q/2\rceil$. For $q\ge3$ we have
+$36D'/25\le q\le 2D'$, so the same argument at $D'$ applies.
+\end{proof}
+
+\begin{corollary}[List colorings]\label{cor:list}
+For sufficiently large fixed $D$ and fixed $q\le 2D$, the same
+scheme gives an FPTAS on graphs with $\Delta(G)\le D$ and lists
+$L_i\subseteq[q]$ satisfying $|L_i|\ge d_i+11D/25$ at each vertex.
+\end{corollary}
+\begin{proof}
+Use $s_*=11D/25$ and enumerate only assignments respecting the lists.
+The proof uses the greedy extension property and the response bound,
+both of which hold throughout the recursion.
+\end{proof}

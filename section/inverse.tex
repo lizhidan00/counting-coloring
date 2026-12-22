@@ -1,0 +1,259 @@
+% !TeX root = ../counting-coloring.tex
+\section{A uniform inverse estimate on general graphs}\label{sec:inverse}
+Keep $r=11/25$. The aim is to prove Proposition~\ref{prop:inverse}
+for the ideal laws from Section~\ref{sec:reduce}. We use the
+Bochner identity obtained by expanding the squared norm of the
+generator and retaining the terms in individual rows. Let $H$ be
+any real vector with $\norm H_\infty=O(1)$. For every layer $c$
+solve the Poisson equation on the centered subspace,
+\[
+ L u_c=\sum_{i\in V_c} H_i(X_i-\pi_i^c).
+\]
+This is possible since every configuration can reach the empty
+one and vice versa. The generators of Section~\ref{sec:empty} are used on the
+respective graphs $G[V_c]$. Put $L_i=0$ on missing sites.
+Abbreviate $u=(u_c)_c$. The inner product on the direct sum is
+$\ip{u}{w}=\sum_c\E_{\nu_c}[u_c w_c]$, with no factor $1/q$.
+In particular, $\|Lu\|^2=\sum_{i,j}\ip{L_i u}{L_j u}$.
+Define
+\[
+ Q_{ij}=\ip{L_i u}{L_j u},\qquad N_i^2=Q_{ii},\qquad
+ P_i^+=\sum_{j\ne i}(Q_{ij})_+,\qquad
+ Y(i,T)=\sum_{j\in T\setminus\{i\}}(-Q_{ij})_+ .
+\]
+We write $(x)_+=\max(x,0)$. Positive parts are taken after
+summing over layers. A negative neighbor of $i$ is a vertex
+$j\in N(i)$ with $Q_{ij}<0$.
+
+\begin{lemma}\label{lem:row}
+If $\norm{AH}_\infty=o(1)$ then
+\[
+ N_i^2+P_i^+=Y(i,N(i))+o(1),\qquad
+ \norm{\sum_{i\in T} L_i u}^2
+ \le\sum_{i\in T}\big(N_i^2+P_i^+-Y(i,T)\big).
+\]
+\end{lemma}
+\begin{proof}
+Since each $L_i$ is self-adjoint and $L_i X_j=0$ for $j\ne i$,
+\[
+ \sum_j Q_{ij}
+ =H_i\sum_c\ip{u_c}{L_i X_i}_{\nu_c}
+ =H_i\sum_c\ip{L u_c}{X_i}_{\nu_c}=H_i(AH)_i.
+\]
+At a nonedge $i\ne j$ the contribution to $Q_{ij}$ from a layer
+is the ordered mixed energy from $M_{2,i}/Z$ for that pair. Indeed,
+condition off the two sites. If either is blocked the product
+vanishes. Otherwise write $u_{ab}$ for the value of $u_c$ at
+$(X_i,X_j)=(a,b)$ with the exterior fixed. Summing over the four
+assignments gives
+\[
+ \E_{\nu_c}[(L_i u_c)(L_j u_c)\mid X_{V_c\setminus\{i,j\}}]
+ = \frac{\lambda_i\lambda_j}{(1+\lambda_i)(1+\lambda_j)}
+ (u_{11}-u_{10}-u_{01}+u_{00})^2 .
+\]
+Thus all negative terms of a row are on edges. This proves the
+first assertion. Expanding the square and retaining all internal
+negative terms proves the second.
+\end{proof}
+
+For a nonempty $T\subseteq N(v)$ use $(a,y,p,z)$ of
+\eqref{eq:parameters} and define
+\begin{equation}\label{eq:pstar}
+ t_*=\frac{ap}{r},\qquad
+ x=\frac a r\sqrt{\big(p^2-y(2z-1)_+\big)_+},\qquad
+ P_*=\Psi(t_*,t_*+\e^x-1-x).
+\end{equation}
+
+\begin{lemma}[Star estimate]\label{lem:star}
+Let $b'_i=d_T(i)/D$ and $\gamma_i=1-b'_i/2$ for $i\in T$.
+If $Q_{vi}<0$ for every $i\in T$, then
+\[
+ Y(v,T)^2\le N_v^2\lambda_v(P_*+o(1))
+ \left(\norm{\sum_{i\in T}L_i u}^2+\sum_{i\in T}\gamma_i P_i^+\right).
+\]
+\end{lemma}
+\begin{proof}
+In each layer containing $v$ condition off $\{v\}\cup T$.
+A blocked $v$ contributes zero to the inner product. Otherwise
+the unblocked sites $T'$ of $T$ in this layer, with $v$ empty,
+have partition function $Z$. The total mass before normalization
+is $Z+\lambda_v$, including the state with $v$ occupied.
+Let $d$ be the difference of $u_c$ between the state with just
+$v$ occupied locally and the empty local state. Use $F,G,M_{2,i}$
+of Section~\ref{sec:empty} with $v$ absent and the exterior fixed. The conditional
+inner product of $L_v u_c$ with $\sum_{i\in T}L_i u_c$ equals
+$\lambda_v d F/(Z+\lambda_v)$, because their product vanishes
+except at the empty local state. The conditional squared norm of
+$L_v u_c$ is $(1+\lambda_v)\lambda_v d^2/(Z+\lambda_v)$.
+Cauchy--Schwarz over exteriors and layers therefore gives
+\[
+  Y(v,T)^2\le
+  N_v^2\frac{\lambda_v}{1+\lambda_v}
+  \sum_{c\in L_v}\E_{\mathrm{ext},c}
+     \left[\one_{\{v\text{ unblocked}\}}\frac{F^2}{Z+\lambda_v}\right].
+\]
+Here $\E_{\mathrm{ext},c}$ averages the exterior under $\nu_c$.
+We bound $\lambda_v/(1+\lambda_v)$ by $\lambda_v$.
+For the graph $T'$ and $i\in T'$, the activity sum $u_i$ on
+$T'-N_{T'}[i]$ satisfies
+\[
+  u_i\le\frac{D-d_T(i)}{rD-1}=\frac{1-b'_i}{r-1/D}.
+\]
+Indeed only nonneighbors of $i$ in the original $T$ can occur.
+For large $D$, $r-1/D\ge 21/50$, so $u_i\le 5/2$ and
+$\gamma_i\ge 1/2+21u_i/100$. In \eqref{eq:empty}, $Z\E G^2/(Z+\lambda_v)$ is the conditional
+squared norm of the sum of the updates in $T$. The mixed terms
+$M_{2,i}/(Z+\lambda_v)$ are exactly the ordered conditional nonedge
+contributions from row $i$ inside $T$, by the same four-state computation.
+The discarded fibers contribute a nonnegative amount as well.
+Indeed, whether $v$ is blocked by the exterior is determined off
+the pair, so the four-state computation still applies there. Their
+weighted sum, after averaging and summing layers, is bounded by $\sum_{i\in T}\gamma_i P_i^+$.
+
+It remains to bound $\Psi$ uniformly over $T'$. Enlarging $T'$
+to $T$ can only increase the activity sum and the partition function.
+Lemma~\ref{lem:empty} therefore allows us to work with $T$. Replace the
+activities on $T$ by $\ell_i=1/(DK_i)$ at total cost $O(1/D)$
+in their sum and in the partition function, since the latter's
+partial derivatives are at most $\exp(\sum_i\lambda_i)$.
+The new total on $T$ is $t_*$. Form the symmetric matrix $B$
+with entries $\sqrt{\ell_i\ell_j}$ on distinct nonadjacent
+pairs of $T$ and zero otherwise. Then
+\[
+ \norm B_{\rm F}^2
+ \le t_*^2-2\sum_{ij\in E(T)}\ell_i\ell_j\le x^2
+\]
+by $(r/K_i)(r/K_j)\ge r/K_i+r/K_j-1$ and nonnegativity.
+For $k\ge2$ the total weight of ordered independent $k$-tuples
+of distinct vertices is at most $\operatorname{tr}(B^k)$ by
+closing each tuple into a walk. This is at most $\norm B_{\rm F}^k$
+by the eigenvalue bound. Summing after division by $k!$ shows that
+$Z-1\le t_*+\e^x-1-x+O(1/D)$. Lemma~\ref{lem:empty} and uniform
+continuity now give the desired estimate.
+\end{proof}
+
+\subsection{Closing the row estimates}
+Define
+\[
+ h(a)=(1+a)/2,\quad
+ \phi(t)=1-\frac t3-\frac{11}4(t-77/100)_+^2,\qquad
+ \phi_i=\phi(r/K_i).
+\]
+The function $\phi$ is decreasing and strictly positive on $[0,1]$.
+For the parameters from \eqref{eq:parameters} put
+\[
+ B_* = 1-\frac p3
+     -\frac{ay}{2}\left(1-\frac z3\right)
+     -\frac{11}4 y(1-a/2)(z-77/100)_+^2.
+\]
+The scalar check in Appendix~\ref{sec:check} gives
+\begin{equation}\label{eq:scalar}
+ \frac{aP_* B_*}{h(a)^2 L_* \phi(r/L_*)}\le\frac{999}{1000}
+ \quad (0\le a,y,p,z\le1,\ yz\le p\le 1-y+yz).
+\end{equation}
+
+\begin{proposition}\label{prop:inverse}
+At $r=11/25$ there is a uniform constant $K<\infty$ such that
+for sufficiently large $D$ on these list instances,
+$\norm H_\infty\le K\norm{AH}_\infty$ for every real vector $H$.
+\end{proposition}
+\begin{proof}
+Otherwise choose a sequence with $D\to\infty$, $\norm H_\infty=1$
+and $\norm{AH}_\infty=o(1)$. The following observation ensures a
+nonvanishing normalization. Uniformly in $i$,
+$b_i=\sum_c\pi_i^c$ is bounded above and below by positive constants
+since $rD\le|L_i|\le2D$ and all positive probabilities are
+$\Theta(1/D)$. Indeed, the hard-core product recursion in
+Section~\ref{sec:reduce} gives $\pi_i^c\le 1/s$ and
+$\pi_i^c/(1-\pi_i^c)\ge(1-1/s)^D/(2D-1)$ on $V_c$. Test each Poisson equation against $L_i X_i$ and
+sum over layers. The left hand side after testing the linear source
+is $H_i b_i$ since $\ip{L_i X_i}{X_j}=\one_{i=j}\pi_i^c$.
+On the generator side the diagonal term is at most
+$\sqrt{(1+\lambda_i)b_i}\,N_i$ in magnitude. Nonedge terms vanish
+by independence on the two-site fiber. For an edge $ij$ the
+product $(L_i X_i)(L_j u_c)$ can be nonzero only when both sites
+are insertable. Summing the absolute values in expectation gives
+at most $\lambda_i\sqrt{b_j}\,N_j$ by Cauchy--Schwarz, since
+$\sum_c\lambda_j\Pr(j\text{ insertable})=b_j$ and the corresponding
+sum weighted by $g_j^2$ is bounded by $N_j^2$. Consequently
+\[
+  |H_i| b_i
+  \le \sqrt{(1+\lambda_i)b_i}\,N_i
+        +\lambda_i\sum_{j\in N(i)}\sqrt{b_j}\,N_j .
+\]
+Choosing $i$ with $|H_i|=1$ and using $D\lambda_i=O(1)$ proves
+$1\le O(1)\max_i N_i$.
+
+Take the maximum
+\[
+ \Lambda^2=\max_{v,T}
+ \frac{Y(v,T)/h(|T|/D)+P_v^+}{\phi_v}
+\]
+over all subsets of negative neighbors, allowing the empty set.
+Taking all negative neighbors and using Lemma~\ref{lem:row} yields
+\begin{equation}\label{eq:pos}
+ N_i^2+2P_i^+\le\Lambda^2\phi_i+o(1).
+\end{equation}
+Thus $\Lambda^2$ is bounded below away from zero. At a maximizing
+pair put $A_v=\Lambda^2\phi_v$, so that
+$Y(v,T)=h(a)(A_v-P_v^+)$ with $P_v^+\le A_v/2+o(1)$.
+In particular $T$ is nonempty. For $i\in T$ write
+$b_i'=d_T(i)/D$. Taking the negative neighbors outside $T$
+at $i$, and using $1/2\le h(1-b_i')\le1$, gives
+\begin{align*}
+ N_i^2+(1+\gamma_i)P_i^+-Y(i,T)
+ &=Y(i,N(i)\setminus T)+\gamma_i P_i^++o(1)\\
+ &\le h(1-b_i')(\Lambda^2\phi_i-P_i^+)+\gamma_i P_i^++o(1)\\
+ &=(1-b_i'/2)\Lambda^2\phi_i+o(1).
+\end{align*}
+The last equality uses exactly $\gamma_i=h(1-b_i')$. This cancels
+the term involving $P_i^+$, which pays for the mixed differences
+in Lemma~\ref{lem:star}.
+
+Now $0\le p-yz\le 1-y$ by averaging
+$(1-d_T(i)/m)r/K_i$ over $T$. Also
+\[
+ \frac1m\sum_{i\in T}(1-b_i'/2)\phi_i\le B_* .
+\]
+For the linear terms this is equality. For the subtracted hinge
+square use $1-b_i'/2\ge(1-a/2)b_i'/a$ and Jensen with weights
+proportional to $d_T(i)$, omitting the term for $y=0$.
+By Lemma~\ref{lem:row}, the parenthesis in Lemma~\ref{lem:star}
+is therefore at most $m(\Lambda^2 B_*+o(1))$.
+Set $\xi=P_v^+/\Lambda^2$. By Lemma~\ref{lem:star} and \eqref{eq:pos},
+\[
+ h(a)^2(A_v-P_v^+)^2
+ \le (A_v-2P_v^++o(1))\,\lambda_v(P_*+o(1))
+      \,m(\Lambda^2 B_*+o(1)).
+\]
+Divide both sides by $\Lambda^4$. Since $\Lambda^2$ is bounded
+below, $m\lambda_v=O(1)$ and $D\lambda_v=1/K_v+O(1/D)$, this gives
+\[
+ h(a)^2(\phi_v-\xi)^2
+ \le (\phi_v-2\xi)\frac{a P_* B_*}{K_v}+o(1).
+\]
+All errors remain uniform even if $\Lambda^2$ diverges.
+Now $\phi_v-\xi\ge\min_{[0,1]}\phi/2-o(1)$, and
+$\phi_v(\phi_v-2\xi)\le(\phi_v-\xi)^2$. Dividing yields
+\[
+ 1\le\frac{aP_* B_*}{h(a)^2 K_v\phi(r/K_v)}+o(1)
+ \le\frac{999}{1000}+o(1).
+\]
+The last inequality uses Lemma~\ref{lem:K}, monotonicity of
+$K\phi(r/K)$ and \eqref{eq:scalar}. This is a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:response}]
+In the contradiction sequence of Section~\ref{sec:reduce},
+Lemma~\ref{lem:transfer} and Proposition~\ref{prop:inverse} give
+$\norm H_\infty=o(1)$. The hard-core recursion in the lemma
+then bounds every $|b_i^c|$ by $O(\norm H_\infty)$, since its
+scaled derivative coefficients sum to at most $\rho<1$ and the
+$z$'s on allowed sites are uniformly bounded above and below.
+Hence every $|R_i(c)|/C=o(1)$, contradicting the definition of
+$C$. In detail, for $C>1$ some test and some allowed color
+have response of magnitude at least $C/2$, whereas the preceding
+$o(1)$ is uniform over the whole class at this step of the sequence.
+This completes the proof of Theorem~\ref{thm:response} and hence of
+Theorem~\ref{thm:general}.
+\end{proof}

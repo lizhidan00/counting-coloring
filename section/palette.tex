@@ -1,0 +1,137 @@
+% !TeX root = ../counting-coloring.tex
+\section{A hard-core bound for the mean number of choices}\label{sec:hc}
+For the rest of the proof of Theorem~\ref{thm:general} set $r=11/25$.
+All asymptotic errors are uniform in the graph size, lists, local
+sets and functions, as $D\to\infty$. Use
+\[
+ u(z)=\frac{\log(1+z)}z,\qquad f(z)=(1+z)u(z),\qquad u(0)=f(0)=1 .
+\]
+We have $f'(z)=(1-u(z))/z=\int_0^1 t/(1+zt)\,dt$, so $f$ is
+increasing, concave and $1/2$-Lipschitz.
+
+\begin{lemma}\label{lem:flow}
+For a hard-core law on a finite graph, with nonnegative activities
+$\lambda_i$, let $X_i$ be the occupancy indicators, $p_i=\E X_i$,
+$Z=\sum_{I\ {\rm independent}}\prod_{i\in I}\lambda_i$, and
+$S_i=\sum_{j\in N[i]}\lambda_j$ with the closed neighborhood.
+If $\max_i S_i\le4$, then
+\begin{equation}\label{eq:flow}
+ \log Z\le \sum_i p_i f(S_i).
+\end{equation}
+Equality holds on disjoint unions of cliques.
+\end{lemma}
+\begin{proof}
+Discard sites with zero activity. Starting with the given activities
+at time zero, solve $\dot\lambda_i=\lambda_i f(S_i)$ backwards.
+Since $1\le f(S_i)\le f(4)$ along the trajectory, the solution exists
+for every negative time and tends to zero at $-\infty$. Write
+$f_i=f(S_i)$, $u_i=u(S_i)$, $f'_i=f'(S_i)$ and
+$C=\Cov(X)$. Differentiating the finite sums gives $\dot p=Cf$ and
+\[
+ \frac{d}{dt}\left(\sum_i p_i f_i-\log Z\right)
+ =f^{\mathsf T}Cf+\sum_i p_i f'_i\sum_{j\in N[i]}\lambda_j f_j
+      -\sum_i p_i f_i .
+\]
+Set $h_i=X_i-\lambda_i\one_{\{X_{N[i]}=0\}}$.
+It has conditional mean zero off $i$, so $\E[h_i X_j]=\one_{i=j}p_i$.
+The covariance matrix of $h$ has diagonal $p_i(1+\lambda_i)$,
+zero off-diagonal entries at nonedges and, on each edge $ij$, entry
+\[
+ b_{ij}=\lambda_i\lambda_j\Pr(X_{N[i]\cup N[j]}=0)
+    \le\min(p_i\lambda_j,p_j\lambda_i).
+\]
+Use $\Var(\sum_i f_i X_i-\sum_i u_i h_i)\ge0$ to bound
+$f^{\mathsf T}Cf$ below by $2\sum_i p_i f_i u_i-u^{\mathsf T}\Cov(h)u$.
+Substitute and cancel the site terms using
+$2f_i u_i-(1+S_i)u_i^2+S_i f'_i f_i=f_i$.
+The derivative is then bounded below by the sum over unordered
+edges of
+\begin{align*}
+ & b_{ij}\big[(u_i-u_j)^2+(f'_i-f'_j)(f_j-f_i)\big]\\
+ &\quad +(p_i\lambda_j-b_{ij})\big[u_i^2+f'_i(f_j-f_i)\big]
+        +(p_j\lambda_i-b_{ij})\big[u_j^2+f'_j(f_i-f_j)\big].
+\end{align*}
+The first bracket is nonnegative by concavity and monotonicity.
+For the other two, $f\ge1$ and
+\[
+ z\big[u(z)^2-f'(z)(f(z)-1)\big]
+   =(1+2z)u(z)^2-(z+2)u(z)+1\ge0.
+\]
+The quadratic has discriminant $z(z-4)\le0$ and the endpoint
+$z=0$ follows by continuity. Integration proves \eqref{eq:flow}.
+For a clique of total activity $S$, the right side is
+$Sf(S)/(1+S)=\log(1+S)$.
+\end{proof}
+
+\subsection{Erasure on a subset}
+At a fixed $v$ choose $\varnothing\ne T\subseteq N(v)$.
+Put $m=|T|$ and define the four parameters
+\begin{equation}\label{eq:parameters}
+ a=\frac mD,\qquad y=\frac{2|E(T)|}{m^2},\qquad
+ p=\frac1m\sum_{i\in T}\frac r{K_i},\qquad
+ z=\frac{\sum_{i\in T} d_T(i)r/K_i}{2|E(T)|},
+\end{equation}
+where $E(T)$ denotes induced edges, $d_T(i)=|N(i)\cap T|$ and
+$z=0$ when $E(T)$ is empty. All four parameters lie in $[0,1]$.
+Write
+\begin{equation}\label{eq:mean}
+ w=ayz/r,\qquad L_*=(r+a)\exp\left(-\frac{a f(w)}{r+a}\right).
+\end{equation}
+
+\begin{lemma}\label{lem:K}
+With the means computed in the full instance, $K_v\ge L_*-O(D^{-1/2})$.
+\end{lemma}
+\begin{proof}
+Condition on all spins outside $T$, including $X_v$. The neighbors
+outside $T$ use at most $d_v-m$ colors of $L_v$, leaving at least
+$|L_v|-(d_v-m)\ge s+m$ colors.
+Choose deterministically $m_0=\lceil s+m\rceil$ of the unused
+colors in $L_v$, say the smallest, and call the resulting set $U$.
+For each $c\in U$ use the erasure in \cite[Definition~4.4, step~1, and Remark~4.6]{B}
+on $T$. Replace each occurrence of $c$ independently by a uniformly
+chosen legal alternative, giving $\tau$. The erased sites form an
+independent set. Given the exterior and $\tau$, the original
+occurrence set has the hard-core law on the sites of $T$ whose
+exterior lists permit $c$, with activities
+$\lambda_i=(k_i(\tau)-1)^{-1}$. Indeed every independent subset
+of these sites can be restored. Its probability of yielding $\tau$
+is the product of these factors, since the neighbors of a restored
+site retain their $\tau$ colors. Give all other sites activity zero.
+Write $Z_c,S_i^c,p_i^c$ for the resulting partition function,
+closed-neighbor activity and occupancy probability. In particular
+the probability of no occurrence given the observation is $1/Z_c$.
+
+The activities are at most $(s-1)^{-1}$, so $S_i^c\le(D+1)/(s-1)<4$
+for large $D$. By Lemma~\ref{lem:flow} and conditioning back,
+\[
+ \E\sum_{c\in U}\log Z_c
+ \le\sum_{i\in T}\E\sum_{c\in U}p_i^c f(S_i^c)
+ =\sum_{i\in T}\E\sum_{c\in U}\one_{\{X_i=c\}}f(S_i^c).
+\]
+In the last equality we condition separately for each $c$ on
+the exterior and its erased coloring. Both $S_i^c$ and the event
+$c\in U$ are measurable under this conditioning. Couple the erasures
+for different $c$ by drawing each from the same original $X$ with
+its own random choices. Set $z_i=D^{-1}\sum_{j\in N(i)\cap T}1/K_j$
+and $M_c=|\{j\in T:X_j=c\}|$. For each erasure
+\[
+ S_i^c\le z_i+O(D^{-1})+
+ \frac{O(1)}{D^2}\sum_{j\in N(i)\cap T}
+   \big(|k_j(X)-DK_j|+M_c\big).
+\]
+Indeed each changed site alters $k_j$ by at most one and the
+denominators are at least $s-1$. By \eqref{eq:pi},
+$\E|k_j-DK_j|=O(\sqrt D)$. Also $\E M_{X_i}\le1+D/s$
+by conditioning at each other site. Only $c=X_i$ can contribute
+to the inner sum. Monotonicity and Lipschitz continuity therefore
+give $\E\sum_{c\in U}\log Z_c\le\sum_{i\in T}f(z_i)+O(\sqrt D)
+\le m f(w)+O(\sqrt D)$, using concavity and
+$m^{-1}\sum_i z_i=w$.
+Finally Jensen's inequality over the uniform choice in $U$ and
+all observations gives
+\[
+ DK_v\ge\E\sum_{c\in U} Z_c^{-1}
+ \ge m_0\exp\!\left(-\frac{m f(w)+O(\sqrt D)}{m_0}\right).
+\]
+This proves the lemma.
+\end{proof}

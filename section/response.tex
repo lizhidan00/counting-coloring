@@ -1,0 +1,306 @@
+% !TeX root = ../counting-coloring.tex
+\section{A reduction to a sum of hard-core covariance matrices}\label{sec:reduce}
+We argue by contradiction, keeping the dependence on the slack
+explicit. Suppose that a uniform bound for the responses fails at some
+fixed $0<r\le1$. Choose a sequence $D\to\infty$, $q\le 2D$
+with witnesses whose absolute responses diverge. At each step
+restrict to all list instances with these parameters, slack at
+least $s=rD$, and at most the number of vertices in the witness.
+Let
+\[
+ C=\max(1,\sup_{\Gamma,g,v,c}|R_v(c)|).
+\]
+For each graph the oscillation of $g$ is at most its number of
+vertices. Thus $C$ is finite at each step and $C\to\infty$ along
+the sequence. We fix a one-Lipschitz extension to all ambient tuples
+before anchoring coordinates or relaxing constraints.
+All errors below are uniform over this class. Only the comparison
+in Lemma~\ref{lem:transfer} requires $r>1/\e$. We first explain
+the two stable parameters that survive deletion of a bounded
+number of vertices.
+\subsection{The exact recursion}\label{sec:recursion}
+Delete $v$ from $\Gamma$, write $\nu$ for the resulting law, and
+use $g^-$ obtained by fixing the deleted coordinate to any anchor in
+$[q]$. Continue to count available colors $k_v$ using its original list.
+Put
+\[
+ \kappa_v=\E_\nu k_v,\qquad
+ U_v^\circ=\frac{\Cov_\nu(g^-,k_v)}{\kappa_v},\qquad
+ U_v=\frac{\Cov_\mu(g,k_v)}{\E_\mu k_v}.
+\]
+For a given $c\in L_v$ order the neighbors by a fixed global order,
+and let $\Gamma_j$ be $\Gamma-v$ with $c$ removed from the lists of
+neighbors preceding $j$. Write $p_j'=p_j^{\Gamma_j}(c)$ and
+$R_j'=R_j^{\Gamma_j,g^-}(c)$. All these operations preserve the
+slack since each affected site has lost its edge to $v$.
+We have
+\begin{align}
+ p_v(c)&=\kappa_v^{-1}\prod_{j\sim v}(1-p_j'),\label{eq:cavity}\\
+ R_v(c)&=-U_v^\circ-\sum_{j\sim v}\frac{p_j'}{1-p_j'}R_j'
+                  +e_v(c),\qquad |e_v(c)|\le2.\label{eq:shift}
+\end{align}
+Indeed, the unconditional law off $v$ is $\nu$ tilted by
+$k_v/\kappa_v$, while conditioning on $c$ imposes avoidance on
+all its neighbors. In particular, tilting increases the mean of
+$g^-$ by the signed amount $U_v^\circ$. In the law $\mu'$ just
+before the ban at $j$, conditioning gives
+\[
+ \E_{\mu'}[g^-\mid X_j\ne c]-\E_{\mu'}g^-
+ =\frac{\E_{\mu'}g^- -p_j'\E_{\mu'}[g^-\mid X_j=c]}{1-p_j'}
+       -\E_{\mu'}g^-=-\frac{p_j'}{1-p_j'}R_j'
+\]
+when $p_j'>0$. A ban at an unavailable color has no effect. The two replacements of $g$ by
+$g^-$ each cost at most one. These are exact identities up to the
+specified error, including zero summands from unavailable colors.
+
+Suppose that for all instances under consideration
+\begin{equation}\label{eq:theta}
+ d_v/(\e\kappa_v)\le\theta^2<1
+\end{equation}
+with fixed $\theta$. From \eqref{eq:cavity},
+$p_v(c)\sum_j p_j'\le1/(\e\kappa_v)$ since $t\e^{-t}\le1/\e$.
+By Cauchy--Schwarz,
+\begin{equation}\label{eq:single}
+ \sum_{j\sim v}\frac{\sqrt{p_v(c)p_j'}}{1-p_j'}
+ \le\frac{\theta}{1-1/s}\le\theta'<1
+\end{equation}
+for fixed $\theta'$ and large $D$.
+\subsection{Stability of a local covariance}
+We now use the Poincar\'e bound \eqref{eq:pi}. We will apply it to projections of functions
+which can originally depend on all sites.
+
+\begin{lemma}\label{lem:local}
+There exists $\alpha=\alpha(r)>0$ such that a one-Lipschitz $h$ on ambient tuples
+depending on at most $3D$ sites satisfies
+\[
+ |\E[h\mid\sigma_i=c]-\E h|=O(D^{1/2-\alpha})
+\]
+for every allowed color. The same bound holds for a change of
+the mean obtained by successively banning one color at up to $D$
+sites, provided each prefix preserves slack. For the original law,
+$\E(h-\E h)^4=O(D^2)$.
+\end{lemma}
+\begin{proof}
+Let $S_t=\exp(-t\mathcal L)$. Run the two rate-one heat-bath chains
+with common clocks and maximal couplings at updates. Given $b$
+disagreeing neighbors of a site, the two available sets differ by
+at most $b$ elements in each direction. The total variation distance
+of the uniform laws is at most $b/s$. Let $d(t)$ denote the expected Hamming
+distance of the chains. Summing over rate-one clocks, each update
+removes the old disagreement at its site and each disagreement is
+counted at most $D$ times among the neighbors. Hence
+\[
+ d'(t)\le -d(t)+(D/s)d(t),\qquad d(t)\le \exp(t/r)d(0).
+\]
+In particular $\Lip(S_t h)\le\exp(t/r)$ on the support.
+
+Set $b=\one_{\{\sigma_i=c\}}/p_i(c)-1$.
+Since $D_j b=0$ for $j\ne i$ and $\E|b|\le2$,
+\[
+ |\ip{h-S_t h}{b}|
+ =\left|\int_0^t\ip{D_i S_x h}b\,dx\right|
+ \le 2\int_0^t \exp(x/r)\,dx .
+\]
+Similarly $|\ip{S_t h}{b-P_i b}|\le 2\exp(t/r)$.
+Now $P_i b$ is centered and bounded by $1+1/(s p_i(c))=O(1)$
+in absolute value. By \eqref{eq:pi}, $\Var h\le 3BD$ and
+$\partial_t\Var(S_t h)=-2\sum_j\|D_j S_t h\|^2
+\le -2\Var(S_t h)/B$. The remaining term is bounded by
+\[
+ |\ip{S_t h}{P_i b}|
+ \le \e^{-t/B}\sqrt{\Var h}\,\|P_i b\|=O(\sqrt D\e^{-t/B}).
+\]
+Take $t=(r/8)\log D$, for instance
+$\alpha=\min(1/8,r/(8B))$. For a ban the shift is this response
+times $-p_i(c)/(1-p_i(c))$ by conditioning, and the multiplier
+has magnitude at most $1/(s-1)$. Summing over the bans proves
+the second claim.
+For $H=h-\E h$, apply \eqref{eq:pi} to $H^2$.
+With $H'$ the value on a conditionally resampled fiber,
+$(H^2-(H')^2)^2\le2(H^2+(H')^2)$ at each of the at most $3D$
+relevant sites. The conditional variance is half the expected
+squared difference. Thus $\Var(H^2)\le 6BD\E H^2=O(D^2)$.
+\end{proof}
+
+For any set $S$, the projection $\E[g\mid\sigma_S]$ is
+$2C$-Lipschitz on feasible tuples. To see this, delete the edges
+internal to $S$. This preserves the conditional exterior law at
+each feasible tuple and allows interpolation through arbitrary
+tuples using colors in their lists. At each step fix the common
+entries and free the single differing site. The two conditional
+means differ by at most $2C$ by definition of $C$. Restore the
+fixed coordinates when evaluating $g$. Extend the resulting
+function from feasible tuples as in Section~\ref{sec:algorithm}. When $|S|\le3D$
+its centered second and fourth norms are therefore $O(C\sqrt D)$.
+
+\begin{lemma}[Common shift]\label{lem:stability}
+Uniformly over the class, $|U_v|=O(C)$ and $U_v^\circ=U_v+o(C)$.
+Call a change a \emph{cavity step at $i$} if it deletes $i$,
+anchors the test function at $i$, and optionally bans one specified
+color on any subset of the former neighbors of $i$. For the
+resulting instance $\Gamma'$ and each $v\ne i$,
+\begin{equation}\label{eq:stability}
+ |\kappa_v^\Gamma-\kappa_v^{\Gamma'}|=o(D),\qquad
+ |U_v^\Gamma-U_v^{\Gamma'}|=o(C).
+\end{equation}
+No condition on the number of common neighbors is needed here.
+\end{lemma}
+\begin{proof}
+Project $g$ onto $N(v)$. The projection bound and
+$\Var k_v=O(D)$ give the first assertion by Cauchy--Schwarz.
+Also $\E_\mu k_v=\kappa_v+\Var_\nu(k_v)/\kappa_v=\kappa_v+O(1)$.
+
+\emph{Deletion.}
+Let $\pi$ be the law with $i$ deleted. The original law off $i$
+has density $W=k_i/\E_\pi k_i$ with respect to $\pi$.
+Here $W=O(1)$ and $\|W-1\|_2=O(D^{-1/2})$.
+When comparing the covariance at $v$, replace $g$ by the anchored
+function and $k_v$ by its count after deletion. Each change is at
+most one pointwise. The first replacement costs $O(\sqrt D)$ in
+covariance. For the second project the anchored function onto
+$N(v)\cup N(i)\cup\{i\}$ in the original law, costing
+$O(C\sqrt D)$ since the difference of the counts is measurable
+there. The anchored function remains one-Lipschitz.
+If comparing $U_i$ with $U_i^\circ$, keep $k_i$ as a function on
+the other sites and only replace $g$.
+
+For the change of law, project the anchored function under $\pi$
+onto the remaining coordinates in the same union. This projection
+is unchanged under the tilt, since $W$ is local to the union.
+Write $H,K$ for the projection and the count centered under $\pi$.
+The change in covariance is
+\[
+ \E_\pi[(W-1)HK]-\E_\pi[(W-1)H]\E_\pi[(W-1)K].
+\]
+The first term is $O(C\sqrt D)$ by H\"older with exponents $2,4,4$,
+and the second is $O(C)$ by Cauchy--Schwarz. The count mean changes
+by $O(1)$. Division by the corresponding means, each at least
+$s$, proves the deletion assertions.
+
+\emph{Bans.}
+Now let $\pi$ denote the law before the bans, $\pi'$ the law after,
+and $S$ the set of restricted sites. The change in the count as
+a function is at most one. Its contribution to the covariance is
+$O(C\sqrt D)$ by the projection bound. For the change in the law
+itself, project the test function under $\pi$ onto $S\cup N(v)$.
+Conditioning on the bans preserves this projection on the remaining
+support. Let $H$ be the projection divided by $2C$ and $K$ the
+original count, both centered under $\pi$. These are local functions
+of Lipschitz constant at most one. By Lemma~\ref{lem:local} their
+mean shifts are $O(D^{1/2-\alpha})$. Their fourth norms about
+their original means are $O(\sqrt D)$ under both laws.
+
+Clip $H,K$ to $[-T,T]$ with $T=D^{1/2+\alpha/2}$.
+The product of the clipped functions is $2T$-Lipschitz on the same
+set of sites. Its mean shift is $O(D^{1-\alpha/2})$.
+Under either law the probability of clipping is $O(D^{-2\alpha})$
+by the fourth moments, and the $L^2$ norm of the original product
+is $O(D)$. Hence the truncation costs $o(D)$ in expectation. The
+product of mean shifts is also $o(D)$. Restoring $2C$ gives
+covariance change $o(CD)$, with denominator change $o(D)$.
+This proves \eqref{eq:stability}.
+\end{proof}
+
+\subsection{Keeping all the correlations within one color}
+For each color $c$ let $\nu_c$ be the hard-core law on the
+induced graph on $V_c=\{i:c\in L_i\}$, with activities
+\[
+ \lambda_i=(DK_i-1)^{-1},\qquad
+ \nu_c(I)\ \propto\ \prod_{i\in I}\lambda_i,\qquad
+ H_i=U_i/C.
+\]
+The product expression is restricted to independent sets.
+This is the ideal hidden hard-core model of \cite[Definition~5.1]{B}.
+We call the model for one color a \emph{layer}. All layers use the
+same $H$ and the same activity at each surviving vertex.
+Use $X_i=\one_{\{i\in I\}}$ in a hard-core law and put
+$\pi_i^c=\E_{\nu_c}X_i$, $A^c=\Cov_{\nu_c}(X)$, padded by
+zeros off $V_c$. Set $A=\sum_c A^c$. For an allowed color let
+\[
+ b_i^c=\frac{(A^c H)_i}{\pi_i^c}
+       =\left.\frac{d}{dh}\log\pi_i^c
+          ((\lambda_j\e^{hH_j})_j)\right|_{h=0}.
+\]
+
+\begin{lemma}\label{lem:transfer}
+For fixed $r>1/\e$, uniformly in these instances and allowed colors,
+\[
+ D|p_i(c)-\pi_i^c|=o(1),\qquad
+ R_i(c)/C+b_i^c=o(1).
+\]
+Consequently $\sum_c\pi_i^c=1+o(1)$ and $\norm{AH}_\infty=o(1)$.
+\end{lemma}
+\begin{proof}
+We give the comparison on the exact finite recursion tree. At a
+node of the coloring recursion for $c$, pass to a child by deleting
+the current vertex and forbidding $c$ at the preceding neighbors.
+The hard-core child deletes that vertex and all preceding neighbors
+from the current vertex set of the layer. Thus at each node
+that vertex set consists exactly of the sites still allowing $c$. In the hard-core tree
+keep the original $\lambda,H$ everywhere. In the coloring tree use
+the current $\kappa,U$ and anchored test. At any fixed depth $l$,
+Lemma~\ref{lem:stability} gives, uniformly at all surviving vertices,
+\[
+ \kappa_i/D=K_i^{\rm root}+o_l(1),\qquad
+ U_i/C=H_i^{\rm root}+o_l(1).
+\]
+Here and below $o_l(1)$ tends to zero for fixed $l$ as $D\to\infty$.
+
+In the hard-core tree let $\pi_i$ and $b_i$ refer to the current
+induced subgraph. Telescoping the probability of avoiding all neighbors after
+deleting $i$, and then differentiating, gives
+\[
+ \frac{\pi_i}{1-\pi_i}=\lambda_i\prod_j(1-\pi'_j),\qquad
+ b_i=(1-\pi_i)\left(H_i-\sum_j\frac{\pi'_j}{1-\pi'_j}b'_j\right).
+\]
+Missing slots are zero on both trees. Both types of allowed
+probabilities lie between positive constants times $1/D$ by
+\eqref{eq:margin} or the displayed product and $\pi_j'\le1/s$.
+
+For each tree use coordinate $z=\sqrt{D p}$ where $p$ is its
+current marginal. At fixed denominator the coloring parent is
+$\sqrt{D/\kappa_i}\prod_j(1-z_j^2/D)^{1/2}$. The hard-core
+parent uses $\sqrt{D\lambda_i}$ in place of $\sqrt{D/\kappa_i}$
+and maps the result $w$ to $w/\sqrt{1+w^2/D}$.
+Every absolute partial derivative of the first map equals
+$zz_j/(D-z_j^2)$. For the second map multiply this expression,
+using the actual output $z$, by $1-\pi_i$.
+On the entire box $0\le z_j^2/D\le1/s$, the row sums are
+at most a fixed $\rho<1$ for large $D$. Indeed the argument of
+\eqref{eq:single} applies with $\kappa_i\ge rD$ or
+$1/\lambda_i\ge rD-1$, and $r>1/\e$. At a fixed depth the two
+maps at identical inputs differ by $o_l(1)$. Truncating at depth
+$l$ therefore gives root error $O(\rho^l)+o_l(1)$.
+Letting $D$ tend to infinity and then $l$ tend to infinity
+proves the first assertion. The same proof starting at any fixed
+depth gives uniform $o(1)$ errors there.
+
+Now propagate $zR/C$ and $-zb$.
+For example, the coefficient of $z_j R'_j/C$ at a coloring node is
+\[
+  -\frac{z}{z_j}\frac{p'_j}{1-p'_j}
+      =-\frac{zz_j}{D-z_j^2}
+\]
+on each allowed slot. By \eqref{eq:shift} and the
+hard-core derivative formula, each parent has a negative child
+coefficient equal in magnitude to the corresponding absolute
+partial derivative above. The respective additive terms are
+$-z U_i^\circ/C+O(1/C)$ and $-z(1-\pi_i)H_i$.
+The latter recursion is uniformly bounded by a geometric series
+since $H$ is bounded and the tree is finite. At every fixed depth
+the additive terms differ by $o(1)$ and individual coefficients
+by $o(1/D)$, using the already proved comparison of the $z$'s.
+The same truncation proves the second assertion after dividing
+by $z$, bounded below on allowed slots. Finally use $q\le2D$
+and $\sum_c p_i(c)R_i(c)=0$. More explicitly, $\sum_c|p_i(c)-\pi_i^c|=o(1)$
+and $|R_i(c)|\le C$. Hence
+\[
+ (AH)_i=\sum_{c\in L_i}\pi_i^c b_i^c
+   =-\sum_{c\in L_i}p_i(c) R_i(c)/C+o(1)=o(1).
+\]
+\end{proof}
+
+The remaining issue is a bound on $\norm H_\infty$ from
+$\norm{AH}_\infty$. It would be insufficient to prove an inverse
+bound in Euclidean norm, since the order of the graph is unbounded.
+The next sections give a local argument at $r=11/25$.

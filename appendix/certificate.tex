@@ -1,0 +1,55 @@
+% !TeX root = ../counting-coloring.tex
+\section{Rational verification of the scalar bound}\label{sec:check}
+This section verifies only \eqref{eq:scalar}. The program
+\texttt{research/certify\_general\_lfp.py} uses Python integers
+and no third-party packages. Write $[a_-,a_+]$ and similarly for
+each side of a box. Tighten $p_+$ using $1-y_-(1-z_+)$ rounded
+up to the next grid point. Discard a box if $y_-z_->p_+$ or $p_->p_+$.
+One may also raise $p_-$ to $y_-z_-$ rounded down to the grid.
+For the remaining points the following are bounds on separate
+factors.
+\begin{itemize}
+\item Evaluate $a/h(a)^2$ at $a_+$, since it increases on $[0,1]$.
+\item Upper bound $P_*$ at $(a_+,y_-,p_+,z_-)$ by monotonicity
+of $\Psi$ and $\e^x-1-x$.
+\item In $B_*$ evaluate the first two subtractions at
+$(a_-,y_-,p_-,z_+)$ and the last at $(a_+,y_-,z_-)$. Replace
+negative upper bounds by zero.
+\item Lower bound $L_*$ at $(a_-,y_+,z_+)$. It decreases with
+$y,z$ since $f$ increases. Differentiation gives
+$(a+r)^2\partial_a\log L_*=u(w)(a-rw)\ge0$, so $L_*\ge r$ as well.
+Use the increasing function $L\phi(r/L)$. When the rounded
+endpoint is slightly below $r$, monotonicity still holds since
+$L\ge r-2^{-40}$ and $\phi$ is positive and decreasing on
+$[0,1.01]$.
+\end{itemize}
+Set $N=2^{17}$ and $V=2^{40}$. The endpoint grid has step $1/N$
+and the function scales have step $1/V$. Round the square root
+and the arguments $t_*,x$ up, using the same rounded $x$ in
+$\e^x-1-x$. All exponential arguments are checked to be at most
+three. Upper bound an exponential by summing its terms through
+degree 16 plus twice term 17, rounding every term up. For the
+palette lower bound round $w$ up and use
+\[
+ f(w)\le\frac{2(1+w)}{2+w}
+ \left(\sum_{j=0}^{15}\frac{v^j}{2j+1}+\frac{2v^{16}}{33}\right),
+ \qquad v=\left(\frac{w}{2+w}\right)^2 .
+\]
+This is the power series for the inverse hyperbolic tangent, with
+$v\le9/25$. Round powers and sums up, round $a f(w)/(a+r)$ up
+and divide $a+r$ by the exponential upper bound rounding down.
+Use the maximum with $r$ rounded down. In \eqref{eq:psi}, with $m=\e^x-1-x$,
+the subtraction is $m/(t_*+3m)$. Use the upper bound on $m$
+at the rounded $t_*$, by monotonicity of the whole expression
+$\Psi(t_*,t_*+m)$ in both arguments $t_*,m$. All other divisions are by cross multiplication
+or directed integer rounding.
+
+Starting with the unit cube, accept whenever the rational upper
+bound is at most $999/1000$. Otherwise bisect a side, visiting
+both closed halves. The splitting rule affects efficiency only.
+The computation checked representability at every subdivision.
+There were $913{,}014$ accepted boxes and $4{,}791$ discarded
+boxes, with maximum depth 31. Running \texttt{make check} in the
+project root repeats this calculation and the polynomial checks of
+Lemma~\ref{lem:flowcost}. It compares the new scalar report with
+\texttt{research/general-lfp-certificate.json}.

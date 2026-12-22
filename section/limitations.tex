@@ -1,0 +1,178 @@
+% !TeX root = ../counting-coloring.tex
+\section{Limitations of the argument}\label{sec:end}
+
+\subsection{The gap to arbitrary positive slack}
+For fixed $0<r<11/25$ consider all admissible list instances with
+$(1+r)D\le q\le 2D$. To extend the proof to these parameters, it
+would suffice to have the two comparisons of Lemma~\ref{lem:transfer}
+and a uniform constant $c_r>0$ with
+\begin{equation}\label{eq:missing}
+ \inf_{\norm H_\infty=1}\left\|\left(\sum_c A^c\right)H\right\|_\infty
+       \ge c_r>0
+\end{equation}
+for all sufficiently large $D$. For $r>1/\e$, the comparison is
+already available. For $r\le 1/\e$, the use of $\kappa_i\ge rD$
+in \eqref{eq:single} no longer gives a strict contraction.
+
+To see why these estimates suffice, the comparison first gives
+$\|AH\|_\infty=o(1)$ and \eqref{eq:missing} would give
+$\|H\|_\infty=o(1)$. It remains to control individual layers.
+For every fixed $r>0$ in this range we have
+\begin{equation}\label{eq:layer}
+ \max_{i,c:\,i\in V_c}\frac{|(A^cH)_i|}{\pi_i^c}\le C_r\norm H_\infty .
+\end{equation}
+Indeed, $k_i$ is one-Lipschitz and depends on at most $D$ sites.
+By \eqref{eq:pi},
+$\theta=\max_i\E_\mu|k_i-DK_i|\le\sqrt{BD}$.
+Apply \cite[Lemma~5.2]{B} to the ideal hard-core model $\nu_c$
+on $G[V_c]$. With $W_1$ denoting minimum expected Hamming distance
+over couplings, this gives
+\[
+ W_1\big(\nu_c(\cdot\mid X_i=0),\nu_c(\cdot\mid X_i=1)\big)
+ \le 1+\frac{D}{s-1-q(1+\theta)/(s-1)}=O_r(1).
+\]
+The denominator is $rD-O_r(\sqrt D)>0$ for large $D$. Under
+$\nu_c$ the linear statistic $S=\sum_{j\in V_c}H_jX_j$ has
+Lipschitz constant at most $\norm H_\infty$, and
+\[
+ \frac{(A^cH)_i}{\pi_i^c}
+  =(1-\pi_i^c)\left(\E_{\nu_c}[S\mid X_i=1]
+                         -\E_{\nu_c}[S\mid X_i=0]\right).
+\]
+This proves \eqref{eq:layer}. Together with the signed comparison,
+it would give $\max_{i,c}|R_i(c)|/C=o(1)$ as before.
+
+\subsection{A Euclidean lower bound}
+In one layer take $h_i=L_i X_i$ and put $S=\sum_i H_i X_i$.
+Then $\E(S\sum_i H_i h_i)=\sum_i\pi_i^c H_i^2$. As in
+Lemma~\ref{lem:flow}, the covariance of the $h_i$ has zero
+entries on nonedges and on edges its entries are nonnegative
+and at most $\pi_i^c\lambda_j$. Bounding $2H_iH_j$ by
+$H_i^2+H_j^2$ yields
+\[
+ \Var\left(\sum_i H_i h_i\right)
+ \le \left(1+\frac{D+1}{s-1}\right)\sum_i\pi_i^c H_i^2 .
+\]
+Since $\E h_i=0$, Cauchy--Schwarz applied to $S$ and $\sum_i H_i h_i$
+gives $\Var S\ge \sum_i\pi_i^c H_i^2/(1+(D+1)/(s-1))$.
+Summing over colors yields $H^{\mathsf T}AH\ge c'_r\norm H_2^2$
+because $\sum_c\pi_i^c=\Omega_r(1)$. The resulting bound
+\[
+  \|H\|_\infty\le\|H\|_2\le (c'_r)^{-1}\|AH\|_2
+       \le (c'_r)^{-1}\sqrt{|V|}\,\|AH\|_\infty
+\]
+loses a factor depending on the graph size. This is why the row
+argument in Section~\ref{sec:inverse} uses a maximum over vertices.
+
+\subsection{A limitation of the local inequality}
+Consider the depth-two tree whose center and all its children have
+degree $D$, with full lists of size $q=\lceil (1+r)D\rceil$, $0<r\le 8/25$.
+The colors of a vertex's neighbors conditional on that vertex
+are independent and uniform over the other colors, by symmetry
+of the branches. Thus the center and its children all have
+\[
+ K_i=\frac{1+(q-1)(1-1/(q-1))^D}{D}
+ \ \longrightarrow\ K=(1+r)\e^{-1/(1+r)}.
+\]
+Take $T$ to be the entire first layer. Then $a=1$, $y=0$ and the
+limiting means coincide with $L_*=K$. All site weights cancel in
+the scalar test. Put $t=1/K$.
+
+Even the best constant in \eqref{eq:empty} for this independent
+star, on the fiber with all sites of $T$ unblocked, is too large
+for the row argument. Here we examine the form of the inequality
+without assuming the hypotheses of Lemma~\ref{lem:empty}. Give all
+mixed energies the largest weight $\gamma=1$ allowed by the row
+calculation. Smaller weights only increase the optimal constant. On the $D$ independent sites write
+$\lambda=1/(DK_i-1)$ for their common activity. The products of
+centered, standardized occupation indicators indexed by subsets
+$S$ form an orthonormal basis. The mode $|S|=k$ has $L$ eigenvalue
+$k(1+\lambda)$ and squared evaluation at the empty set
+$\lambda^k$. Its contribution to $\sum_i M_{2,i}/Z$ for unit coefficient
+is $k(k-1)(1+\lambda)^2$ by commutation of the site generators.
+For an arbitrary centered $G=Lu$, apply weighted Cauchy--Schwarz
+to evaluate $G(\varnothing)$ in this basis. Equality is attained
+by taking coefficients proportional to their evaluation divided
+by the corresponding squared norm weight. Hence the optimal
+constant is exactly
+\[
+ (1+\lambda)^{-D}
+ \sum_{k=1}^D\binom Dk\lambda^k
+             \frac{k}{k+\gamma(k-1)} .
+\]
+The row argument would require this times $1/K$ to be less than one.
+Here we give the argument the exact average site weight in the
+numerator of \eqref{eq:scalar}, so the conclusion is independent of
+the particular hinge function used above.
+The first five terms alone give the limiting lower bound
+\[
+ F_5(t)=t\e^{-t}\sum_{k=1}^5\frac{t^k}{k!}\frac{k}{2k-1}>1.001
+ \qquad(0<r\le 8/25).
+\]
+Indeed $t=\e^{1/(1+r)}/(1+r)$ lies in
+$[(25/33)\e^{25/33},\e)$, and $F_5$ is increasing there.
+The derivative of its first three terms is
+$t\e^{-t}(2+t^2/15-t^3/10)>0$ up to $\e$ and the last two
+terms separately increase. The exponential series through degree
+16 with twice the next term as a remainder bound gives
+$1.6159<(25/33)\e^{25/33}<1.616$ and $\e^{1.616}<5.034$.
+Using the smaller number for the powers and $5.034$ for the
+denominator proves the strict inequality.
+
+This obstruction concerns the combination of a uniform estimate
+over all exterior configurations, arbitrary local test functions,
+mixed weights at most one, and the scalar row test with $h(1)=1$.
+An actual global Poisson solution has a common linear source in
+all the layers. It may have much smaller energy on the exterior
+configurations that attain the largest local constant. A proof
+tracking that dependence could avoid this obstruction.
+
+\subsection{Why exact low-order sphere data can still lose information}
+Consider $m=2k\ge2$ and distinct vertices $v,u,x_1,\ldots,x_m,w,p$
+with edges $vu,ux_i,x_iw,wp$ for $1\le i\le m$. Pin $p$ at color
+one and let $q\ge m+2$. The degree bound is $m+1$ and the sphere
+of radius two about $v$ is $S=\{x_i\}$. The marginal at $v$ is
+also the one needed before inserting the missing edge $vp$.
+For a sphere tuple $\xi$ having $d$ distinct colors, direct
+enumeration gives
+\[
+ N_\xi=(q-1)(q-d),\qquad
+ f(\xi)=\frac{N_{\xi,1}}{N_\xi}=
+ \frac1{q-1}\left(1-\frac{\one_{\{1\notin\mathrm{im}\,\xi\}}}{q-d}\right),
+ \quad z_\xi^{\rm true}=q-|\mathrm{im}\,\xi\cup\{1\}|.
+\]
+The true sphere law $Q$ has full support, with mass proportional to
+$N_\xi z_\xi^{\rm true}$.
+
+Choose $2k$ distinct colors $b_i,c_i$ different from one.
+Form the signed measure
+$\bigotimes_{i=1}^k(\delta_{b_i}-\delta_{c_i})^{\otimes 2}$
+and average over all permutations of sites and colors fixing
+the distinguished color one. Call the result $\nu$.
+Every strict marginal of $\nu$ vanishes because one omitted factor
+has mass zero. Every term uses at least $k$ distinct colors.
+Before symmetrization each pair either uses a single color
+with total signed weight two or uses both with total signed
+weight minus two. Since $f$ is invariant under the permutations,
+\[
+ \nu(f)=-\frac{2^k}{q-1}
+   \sum_{j=0}^k\frac{(-1)^j\binom kj}{q-k-j}
+  =\frac{(-1)^{k+1}2^k k!}{(q-1)\prod_{j=0}^k(q-k-j)}\ne0.
+\]
+The identity follows by integrating
+$x^{q-2k-1}(x-1)^k$ from zero to one.
+
+For small $t>0$, $Q\pm t\nu$ are positive distributions represented
+by $z_\xi\propto(Q\pm t\nu)(\xi)/N_\xi$. Both satisfy all exact
+constraints \eqref{eq:prefix} using at most $m-2$ prefix sites.
+They also satisfy the constraints with at most $k-2$ distinct
+prefix colors, even at the last site, since such a prefix and one
+extra color cannot meet the support of $\nu$ if they specify the
+whole sphere. Their objectives differ. For example with $m=2,q=4$
+the true marginal $17/63$ lies strictly between $458/1701$ and
+$460/1701$ using $t=1/189$. The script
+\texttt{research/check\_shell\_trade.py} checks three instances by
+exact enumeration. This exhibits a loss of information for this
+truncated linear program at fixed radius. The construction gives
+feasibility in the relaxation only. Realizability by graph exteriors
+is a separate question.

@@ -1,0 +1,87 @@
+% !TeX root = ../counting-coloring.tex
+\section{Introduction}\label{sec:intro}
+
+Let $G=(V,E)$ be a finite simple graph on $n$ vertices. A proper
+$q$-coloring is a map $\sigma\colon V\to[q]=\{1,\ldots,q\}$ with
+$\sigma_i\ne\sigma_j$ for every $ij\in E$. Write $Z(G,q)$ for the
+number of such maps. If $q>\Delta(G)$, a greedy pass produces a
+coloring. Estimating the number of colorings requires information
+about the choices that remain after each step. In fact, the product
+of the conditional probabilities of the greedy choices under the
+uniform law is exactly $1/Z(G,q)$. We study how to approximate these
+probabilities deterministically when $q$ is close to the degree bound.
+
+\begin{theorem}[Counting proper colorings]\label{thm:general}
+There is an integer $D_0$ such that for every fixed integer $D\ge D_0$
+and every fixed integer $q\ge (36/25)D$, there is a deterministic
+algorithm with the following guarantee. Given a graph $G$ with
+$\Delta(G)\le D$ and a binary rational $0<\eps<1$, it returns a
+rational estimate $\widehat Z$ satisfying
+\[
+   Z(G,q)\le \widehat Z\le (1+\eps) Z(G,q)
+\]
+in time polynomial in $n$, $1/\eps$ and the bit length of $\eps$.
+\end{theorem}
+
+The polynomial may depend on $D$ and $q$. The bound applies to
+graphs containing arbitrary triangles and overlapping neighborhoods.
+The proof gives no practical numerical value of $D_0$.
+
+\subsection{Background}
+Chen, Feng, Guo, Zhang and Zou~\cite{C} obtained deterministic
+approximate counting from coupling independence. One of their
+applications gives a fully polynomial-time approximation scheme
+(FPTAS) for $q\ge 1.809D$ and fixed $D\ge125$. The relevant coupling
+controls the expected \emph{number} of changed spins under a change
+of one pin, uniformly over other pins. Boban et al.~\cite{B} proved
+a Poincar\'e inequality for list colorings that applies, in particular,
+when $q\ge(1+\eta)D$ for any fixed $\eta>0$ and sufficiently large
+$D$. A variance estimate for a general Hamming-Lipschitz function
+can grow with $n$. We will use the inequality for functions of a few
+neighborhoods and then control the response to a pin uniformly in $n$.
+
+Our algorithm uses the linear-fractional programming approach of
+Li and Yang~\cite{LY}. The interaction matrix for proper colorings
+has zeros on the diagonal. The positive-interaction hypothesis of
+\cite[Theorem~1.4]{LY} therefore fails. Their treatment of colorings
+on sparse random graphs uses permissive blocks~\cite[Section~5]{LY}.
+Here the separator is a sphere of fixed radius, and all conditional
+constraints refer to a single candidate joint distribution on it.
+
+\subsection{Proof strategy}
+The analysis separates the algorithm from the response estimate.
+
+\smallskip
+\noindent\emph{From responses to counting.}
+Section~\ref{sec:algorithm} converts a uniform bound on the response
+to one pin into decay of total influence on a distant sphere, following
+\cite[Theorem~12]{C}. When $k$ sites remain on the sphere, revealing
+a uniformly chosen site divides the total influence bound by $k$.
+The resulting harmonic sum makes the accumulated error small enough
+for contraction. The algorithm itself uses no randomness.
+
+\smallskip
+\noindent\emph{From responses to a matrix inverse.}
+Section~\ref{sec:reduce} considers a sequence on which the largest
+response diverges. Deleting a vertex produces a shift common to
+all its colors and a sum of signed responses from its neighbors.
+After normalization, the shifts form a bounded vector $H$. Each
+color contributes a hard-core covariance matrix $A^c$ and centering
+forces $\|(\sum_c A^c)H\|_\infty=o(1)$. An inverse bound uniform
+in the graph size then forces every normalized response to vanish.
+
+\smallskip
+\noindent\emph{Bounding the inverse.}
+Section~\ref{sec:hc} estimates the mean number of available colors.
+Sections~\ref{sec:empty} and~\ref{sec:inverse} use a Poisson equation
+for each hard-core model. Motivated by the neighborhood method of
+Li and Oveis Gharan~\cite{L}, we examine the inner products of the
+single-site generators. For a set $T$ of neighbors of a vertex,
+the weight $1-d_T(i)/(2D)$ on mixed differences at $i\in T$
+balances the positive terms in the row estimates. This yields the
+maximum-norm bound at slack $11D/25$.
+
+Section~\ref{sec:end} identifies the obstacles at smaller slack and
+shows what information can be lost by shortening the recursion.
+Appendices~\ref{sec:check} and~\ref{sec:implementation} give the
+arithmetic verification and small counting examples.

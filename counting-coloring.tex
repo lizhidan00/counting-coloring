@@ -1,0 +1,45 @@
+\documentclass[letterpaper,11pt]{amsart}
+\usepackage{fullpage}
+\usepackage{macros}
+
+\title[Deterministic counting of proper colorings]
+  {Deterministic Counting of Proper Colorings\\
+   via a Linear-Fractional Recursion}
+\date{}
+\thanks{Research draft for review, December 22, 2026.}
+
+\begin{document}
+\begin{abstract}
+We propose a deterministic fully polynomial-time approximation scheme
+for counting proper $q$-colorings on graphs of maximum degree at most $D$,
+for every sufficiently large fixed $D$ and every fixed $q\ge 1.44D$.
+The algorithm optimizes over joint distributions on a sphere around
+a vertex. Recursive bounds on conditional marginals define the feasible
+region. Revealing the sphere in a random order in the analysis gives a
+contraction in relative error.
+
+The main step is to bound the effect of pinning a color on the expectation
+of every Hamming-Lipschitz function. We use the list-coloring
+Poincar\'e inequality of Boban et al.\ to compare these responses with
+covariances in a family of hard-core models. We bound the inverse of
+the sum of their covariance matrices in maximum norm by weighting
+mixed differences according to the degrees inside a neighborhood.
+Two finite inequalities in this argument are verified by exact arithmetic.
+\end{abstract}
+\maketitle
+
+\input{section/introduction}
+\input{section/sphere-recursion}
+\input{section/response}
+\input{section/palette}
+\input{section/empty-set}
+\input{section/inverse}
+\input{section/limitations}
+
+\appendix
+\input{appendix/certificate}
+\input{appendix/implementation}
+
+\bibliographystyle{alpha}
+\bibliography{reference}
+\end{document}

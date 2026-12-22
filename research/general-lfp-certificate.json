@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "r": "44/100",
+  "k": "1/3",
+  "slope": "1/2",
+  "phi_penalty": "11/4",
+  "hinge": "77/100",
+  "certified_upper": "999/1000",
+  "coordinates": [
+    "a",
+    "y",
+    "p",
+    "z"
+  ],
+  "domain": "Unit cube, yz <= p <= 1-y+yz",
+  "argument_scale": 131072,
+  "value_scale": 1099511627776,
+  "accepted": 913014,
+  "discarded": 4791,
+  "subdivisions_by_coordinate": [
+    216542,
+    268045,
+    204424,
+    228793
+  ],
+  "maximum_depth": 31,
+  "largest_box_bound": "93723684072253960006384564410219705618623332274022211317879349362567413760000/93817503720679888215769794171803174522459609573444150127376811056189931520000",
+  "largest_box_endpoints_over_argument_scale": [
+    97280,
+    97792,
+    94208,
+    95232,
+    111616,
+    112640,
+    110592,
+    111616
+  ],
+  "scope": "Scalar inequality only"
+}

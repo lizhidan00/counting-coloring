@@ -1,0 +1,173 @@
+% !TeX root = ../counting-coloring.tex
+\section{The hard-core generator at the empty set}\label{sec:empty}
+When a vertex is occupied, all its neighbors are empty. To bound
+the corresponding inner products in Section~\ref{sec:inverse}, we
+therefore need an estimate for a generator evaluated at the empty
+configuration. Mixed differences will measure the contribution of
+the nonlinear part of the test function. We work on an arbitrary finite graph $T$ with positive
+activities and write
+\[
+ \lambda_I=\prod_{i\in I}\lambda_i,\quad
+ Z=\sum_{I}\lambda_I,\quad t=\sum_i\lambda_i,\quad n_+=Z-1,
+\]
+where sums over configurations are over independent sets. For a
+function $u$ let $g_i(I)=u(I+i)-u(I)$ when $i$ is insertable
+(absent with all its neighbors absent). Write $I+i=I\cup\{i\}$ and $I-i=I\setminus\{i\}$.
+The positive generator $L=\sum_i L_i$ uses death rate one and
+birth rate $\lambda_i$. Thus $L_i u$ equals $g_i(I-i)$ when
+$i\in I$, equals $-\lambda_i g_i(I)$ when $i$ is insertable,
+and is zero otherwise. Put
+\[
+ G=Lu,\qquad F=\sum_i\lambda_i g_i(\varnothing)=-G(\varnothing),
+ \qquad
+ M_{2,i}=\sum_{I,j}\lambda_I\lambda_i\lambda_j
+      (g_i(I+j)-g_i(I))^2 ,
+\]
+where $i,j$ are distinct, absent and jointly insertable.
+The index $i$ is the first site of an ordered pair. For
+$T_i=T-N[i]$, let $Z_i$ be its partition function and
+$u_i=\sum_{j\in T_i}\lambda_j$. The scalar $u_i$ denotes an
+activity sum, distinct from the test function $u$.
+We allow a separate weight $\gamma_i$ on each $M_{2,i}$.
+Throughout this section $\E$ uses the normalized hard-core law,
+whereas the sums defining $M_{2,i}$ use unnormalized weights.
+
+\subsection{A joint bound for deletion and projection}
+Start with $J$ distributed according to the hard-core law on $T_i$.
+Delete its elements in uniformly random order. Given $S\subseteq T_i$
+of size $k\ge1$ and $j\in S$, denote the probability of using the
+step $S\to S-j$ by $w_i(S,j)$. Only independent $S$ are used below.
+Write $E_i=\sum_{S,j} w_i(S,j)^2/\lambda_S$.
+
+\begin{lemma}\label{lem:flowcost}
+If $0\le u_i\le5/2$ and $\gamma_i\ge 1/2+21u_i/100$, then
+\begin{equation}\label{eq:flowcost}
+        \frac{1+u_i}{Z_i}+\frac{E_i}{\gamma_i}\le\frac32 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $i$ and abbreviate $x=u_i$, $z=Z_i$. Write $a_n$ for the
+independent-set weight at size $n$ in $T_i$ and $p_n=a_n/z$.
+In particular $a_0=1$, $a_1=x$. Deleting a marked element gives
+$(n+1)a_{n+1}\le x a_n$. Hence $a_n\le x^n/n!$ and
+$\sum_n n p_n\le x$.
+Condition on the initial set and count deletion orders. We get
+\[
+ \frac{w_i(S,j)}{\lambda_S}
+ =\frac1{k z}
+   \sum_{R:\ R\cap S=\varnothing,\ R\cup S\ \mathrm{independent\ in}\ T_i}
+       \frac{\lambda_R}{\binom{k+|R|}k}
+ \le\frac1k\sum_{m\ge0}\frac{p_m}{\binom{k+m}k}.
+\]
+The sum of $w_i(S,j)$ at level $k$ is $\Pr(|J|\ge k)$.
+Multiplying by the displayed upper bound at each level and summing
+gives $E_i\le\sum_{n,m}p_n p_m C_{nm}$, where
+$C_{nm}=\sum_{k=1}^n 1/(k\binom{k+m}k)$.
+
+We sharpen level one. Put $s_1=\sum_m p_m/(m+1)$ and
+$t_j=z w_i(\{j\},j)/\lambda_j$. Then $1\le t_j\le z s_1$
+and $\sum_j\lambda_j t_j=z-1$. The chord bound
+$t_j^2\le(1+z s_1)t_j-z s_1$ implies
+\[
+ \sum_j\frac{w_i(\{j\},j)^2}{\lambda_j}
+ \le s_1(1-p_0)+p_0(1-p_0)-s_1 p_1.
+\]
+The first term is the previous level-one bound. Thus
+\[
+ E_i\le\sum_{n,m}p_n p_m K_{nm},\qquad
+ K_{nm}=C_{nm}+\one_{\{n=0,m>0\}}-\frac{\one_{\{n=1\}}}{m+1}.
+\]
+
+Here is the finite inequality checked by
+\texttt{research/certify\_lfp\_flow.py}. With $b=14999/10000$ set
+\[
+ R_{nm}(x)=\frac{\one_{\{n\le1\}}+\one_{\{m\le1\}}}{2}
+         -b+\frac{K_{nm}+K_{mn}}{1+21x/50}.
+\]
+For $1\le h\le j\le15$ the polynomial
+\[
+ P_{hj}(x)=(1+21x/50)\sum_{n=0}^h\sum_{m=0}^j
+       \frac{x^{n+m}}{n!m!}R_{nm}(x)
+\]
+is strictly negative on $[0,5/2]$. For each of the $120$ pairs,
+divide this interval into four equal parts. On each $[a,d]$ all
+coefficients of $(1+t)^{31} P_{hj}((a+dt)/(1+t))$ are negative
+after clearing positive denominators. This proves the sign, including
+the upper endpoint by the leading coefficient. The script uses
+integer expansion and exact fractions.
+
+For $x>0$ the vector $(p_n)_{0\le n\le15}$ is a nonnegative
+linear combination of the vectors
+$(\one_{\{n\le h\}}x^n/n!)_{0\le n\le15}$ for $1\le h\le15$.
+Indeed $p_n n!/x^n$ is nonincreasing with its first two
+entries equal. Take successive differences, appending zero after
+the last entry. Thus the signed bilinear sum over $n,m\le15$
+is nonpositive. Since $R_{nm}(x)\le n+m+3$, the omitted terms
+are at most
+\[
+ 2\sum_{n\ge16}(n+3+5/2)\frac{(5/2)^n}{n!}
+ \le\frac{2(16+3+5/2)(5/2)^{16}}{16!\,(1-(5/2)/16)}
+ <10^{-4}.
+\]
+This uses the first-moment bound for the other index. Adding $b$
+proves \eqref{eq:flowcost}, since $p_0+p_1=(1+x)/z$. For $x=0$
+the claim holds directly.
+\end{proof}
+
+\subsection{Evaluation at the empty set}
+For $t>0$ and $n_+\ge t$ define
+\begin{equation}\label{eq:psi}
+ f_0=1-\frac{t}{n_+},\qquad
+ \Psi(t,n_+)=\frac{t}{t+1-f_0/(1+2f_0)}.
+\end{equation}
+Put $\Psi(0,n_+)=0$. Since the subtraction is at most $1/3$,
+this extension is continuous.
+\begin{lemma}\label{lem:empty}
+Under the hypotheses of Lemma~\ref{lem:flowcost} for every $i$,
+\begin{equation}\label{eq:empty}
+ F^2\le\Psi(t,n_+)\left(Z\E G^2+\sum_i\gamma_i M_{2,i}\right).
+\end{equation}
+The function $\Psi$ is nondecreasing in each argument.
+\end{lemma}
+\begin{proof}
+The case $t=0$ is immediate. Define
+$A_0(I)=\sum_{i\in I}1/Z_i$. With $Z_{ij}$ the partition function
+after deleting $N[i]\cup N[j]$, we have
+\[
+ Z\E A_0=t,\qquad Z\E A_0^2
+  =\sum_i\frac{\lambda_i}{Z_i}
+    \left(1+\sum_{j\in T_i}\lambda_j Z_{ij}/Z_j\right)
+    \le\sum_i\lambda_i\frac{1+u_i}{Z_i}
+\]
+since $Z_{ij}\le Z_j$. Summing over each two-state transition gives
+\[
+ Z\E[G A_0]=\sum_i\lambda_i \E_{T_i}g_i=F+\Delta_0 .
+\]
+Telescope $g_i(J)-g_i(\varnothing)$ along the deletion path and use
+Cauchy--Schwarz over all triples $(i,S,j)$. Taking $I=S-j$ in
+$M_{2,i}$ gives
+\[
+ |\Delta_0|^2\le W M,\quad W=\sum_i\lambda_i E_i/\gamma_i,
+ \qquad M=\sum_i\gamma_i M_{2,i}.
+\]
+On nonempty configurations the unnormalized mass is $n_+$
+and the weighted sum of $G$ is $F$, since $\E G=0$.
+Subtract the respective means $F/n_+$ and $t/n_+$ from $G$ and
+$A_0$ there. Their centered inner product is $f_0 F+\Delta_0$.
+The squared norms are $Z\E G^2-(1+1/n_+)F^2$ and
+$V=Z\E A_0^2-t^2/n_+$. By Lemma~\ref{lem:flowcost},
+\[
+ V+W\le 3t/2-t^2/n_+=t(1/2+f_0).
+\]
+Consequently the triangle inequality and Cauchy--Schwarz give
+\[
+ f_0 |F|\le
+ \sqrt{V}\sqrt{Z\E G^2-(1+1/n_+)F^2}+\sqrt{W M}
+ \le\sqrt{t(1/2+f_0)}\sqrt{Z\E G^2-(1+1/n_+)F^2+M}.
+\]
+Rearranging gives \eqref{eq:empty} because
+$1+1/n_++f_0^2/[t(1/2+f_0)]=1/\Psi(t,n_+)$.
+For monotonicity write $B_0=1-f_0/(1+2f_0)$. It decreases with
+$n_+$, while $t\partial_t B_0=(t/n_+)/(1+2f_0)^2\le 1-f_0\le B_0$
+at fixed $n_+$. This proves both assertions.
+\end{proof}
