@@ -1,11 +1,29 @@
-# Lean verification
+# Lean verification of the coloring FPTAS
 
-[`CountingColoring.Exec.correct`](CountingColoring/Executable.lean) proves
-finite termination and one-sided accuracy for an executable, rational
-estimator. [`LocalEstimates.estimator`](CountingColoring/Reduction.lean)
-reduces the size-independent radius, output width and polynomial work
-estimates to explicit finite-graph hypotheses. **A polynomial running time at $q\ge 1.44D$ remains
-unproved in Lean.** The fallback radius can include the entire graph.
+[`CountingColoring.fptas`](CountingColoring/FPTAS.lean) proves that
+there exists an integer $D_0$ such that for every fixed $D\ge D_0$ and
+every fixed $q$ with $36D\le 25q$, the deterministic algorithm meets
+[`Memo.Audited D q`](CountingColoring/RawWork.lean).
+[`counting_colorings`](CountingColoring/CountingTheorem.lean) displays
+the guarantee with the count and polynomial bounds written out. The proof
+derives the response estimate, checks the analytic certificate and supplies
+a uniform bound on the working radius.
+
+For every finite simple graph on $n$ vertices of maximum degree at most
+$D$ and every rational $0<\varepsilon<1$, [`countColorings`](CountingColoring/CountingTheorem.lean)
+returns a rational in $[Z,(1+\varepsilon)Z]$, where $Z$ counts proper
+$q$-colorings. The polynomial argument is
+
+$$X=n+\lceil 1/\varepsilon\rceil+\operatorname{inputBits}(\varepsilon)+2.$$
+
+The constants and exponents may depend on $D,q$. The time statement uses
+the explicit graph-query and rational arithmetic charges in
+[`Memo.block` and `Memo.units`](CountingColoring/Memo.lean).
+It bounds the measured cost of the tabulated recursion. It does not
+verify compiler performance, the time of an arbitrary adjacency oracle,
+or a machine-level implementation of integer arithmetic. The thresholds
+and worst-case bounds are too large to use for parameter selection.
+The executable chooses the radius by its own stopping test.
 
 ## Reproduce the checks
 
@@ -26,13 +44,19 @@ generated declarations. It fails on any axiom outside `propext`,
 `Classical.choice` and `Quot.sound`. The finite sign test `Deletion.grid` uses
 kernel reduction and has no axiom dependencies. The audit also prints the
 dependencies of selected results. The final command runs
-[executable tests](ExecutableTest.lean) on the empty graph and a single
-edge. The first build also checks the four-variable subdivision in the
+[executable tests](ExecutableTest.lean) on the empty graph, an edge,
+triangles and a nonempty sphere in a three-vertex path. The first build also checks the four-variable subdivision in the
 kernel. This can take several minutes. To inspect an individual statement,
 create a file containing the commands below and run `lake env lean` on it.
 
 ```lean
 import CountingColoring
+#check CountingColoring.fptas
+#print CountingColoring.Memo.Audited
+#print CountingColoring.Memo.Audit
+#check CountingColoring.counting_colorings
+#check CountingColoring.uniform_list_bound
+#print axioms CountingColoring.fptas
 #check CountingColoring.Exec.correct
 #check CountingColoring.LocalEstimates.estimator
 #print CountingColoring.Cavity.Inputs
@@ -47,9 +71,9 @@ import CountingColoring
 
 Let $G$ be a simple graph on $n$ vertices with degree at most $D$, let
 $q>D$ be an integer, and let $0<\varepsilon\le 1$. Write $Z$ for the
-cardinality of the finite set of proper $q$-colorings. Given any one
-such coloring, the procedure uses its successive colors as pins.
-`Adaptive.feasible` proves that a witness exists. The chosen depth is
+cardinality of the finite set of proper $q$-colorings. The algorithm
+constructs a greedy coloring and uses its successive colors as pins.
+The chosen depth is
 the least nonnegative integer $d$ satisfying
 $4nB\le 2^d\varepsilon$, where $s=q-D$,
 $b=q^{-1}(s/(s+1))^D$ and $B=1/(sb)$.
@@ -78,8 +102,12 @@ $$
 Here $J$ consists of the remaining sphere sites. `Separation.TVBound`
 uses explicit ratios of coloring counts for both measures. Previously
 pinned sites may stay in the sphere and have deterministic marginals.
-The uniform inequality is a hypothesis. The verification does not
-derive it from $q\ge 1.44D$.
+[`uniform_responses`](CountingColoring/UniformResponses.lean) supplies
+the list response estimate used by the shell argument. For $q>2D$,
+[`enlarged_spec`](CountingColoring/Complexity.lean) permits the auxiliary
+degree bound $D'=\max(D,\lceil q/2\rceil)$ in this argument. It satisfies
+$36D'\le 25q\le 50D'$ and leaves the input graph unchanged. This gives
+`bounded_radius` for the entire claimed range.
 
 ## Proof guide
 
@@ -135,6 +163,18 @@ proves `Memo.polynomial_of_responses`. The work bound applies to the
 specified dense-table and rational arithmetic cost model. It does
 not measure Lean VM instructions.
 
+[RawWidth](CountingColoring/RawWidth.lean) bounds cached intervals,
+input scores, intermediate elimination rows, partial scans and integer
+products before reduction. [RawWork](CountingColoring/RawWork.lean)
+bounds the assignment spaces, matrix sizes, table lengths and work of
+each recursive call. The audit covers every attempted index up to the
+first successful one and every raw query, even infeasible queries.
+`Memo.execute` returns a triple consisting of the upper count, the
+successful index and the charge. Its accounting precision affects
+only the charge. `countColorings` takes the first component with that
+parameter set to zero. The theorem charges the computation at the
+proved precision and proves equality of the answers.
+
 ## Analytic estimates
 
 - [CavityGraph](CountingColoring/CavityGraph.lean) and
@@ -170,9 +210,29 @@ not measure Lean VM instructions.
   [IndepTail](CountingColoring/IndepTail.lean) controls independent-set
   weights from a bound on the weighted nonedge pairs.
 
-## Open obligations
+## How the local hypotheses are proved
 
-The reduction still has an explicit premise, `LocalEstimates`.
-The center palette estimate and the bound on the empty-set coefficient
-for each exterior need to be connected to the finite star parameters.
-The final assembly must give constants uniform in the number of vertices.
+1. [CavityList](CountingColoring/CavityList.lean) uses strong induction
+   on the sum of degrees. A bound on smaller instances gives a weaker
+   bound on the current instance. [Moments](CountingColoring/Moments.lean)
+   then gives second and fourth moments by revealing projected
+   coordinates. This route avoids an external spectral-gap assumption.
+2. [ErasureLaw](CountingColoring/ErasureLaw.lean) changes variables
+   from colorings to erased colorings and independent sets.
+   [ErasureBound](CountingColoring/ErasureBound.lean),
+   [PaletteError](CountingColoring/PaletteError.lean) and
+   [PaletteLower](CountingColoring/PaletteLower.lean) turn the
+   logarithmic partition inequality into the center palette lower bound.
+3. [PairWeight](CountingColoring/PairWeight.lean) bounds the mass of
+   ordered nonedges from the three star averages. [PartitionBound](CountingColoring/PartitionBound.lean)
+   uses the independent-set tail and [PsiError](CountingColoring/PsiError.lean)
+   to bound the empty-set coefficient for every exterior, including
+   zero activities.
+4. [UniformStar](CountingColoring/UniformStar.lean) uses the same mean
+   palettes and normalized covariances for all colors. [UniformResponses](CountingColoring/UniformResponses.lean)
+   fixes $C=10^{20}$, $J=400$ and $\delta=1/(401\cdot10^{17})$
+   before choosing a single sufficiently large degree threshold.
+   The Lean list estimate only needs slack $q-D$ for
+   $36D\le25q$ and $q\le2D$. This is the family used after pinning
+   in the counting proof. It does not assert the manuscript's more
+   general list statement at slack $11D/25$ for every palette size.

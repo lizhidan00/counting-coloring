@@ -55,6 +55,9 @@ private lemma plus_total_ge (hl : ∀ i, 0 ≤ l i) :
   · exact le_rfl
   exact wt_nonneg G l hl I
 
+theorem sum_le_Z_sub_one (hl : ∀ i, 0 ≤ l i) : (∑ i, l i) ≤ Z G l - 1 :=
+  (plus_total_ge G l hl).trans_eq (plus_total G l)
+
 omit [DecidableEq V] in
 lemma raw_sum (hl : ∀ i, 0 ≤ l i) (f : Finset V → ℝ) :
     ∑ I, wt G l I * f I = (∑ I, μ G l I * f I) * Z G l := by

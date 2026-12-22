@@ -37,9 +37,9 @@ The checks cover the specified inequalities and finite examples. The analytic pr
 
 ### Lean 4
 
-[The Lean proof guide](LEAN.md) explains the statements, hypotheses and remaining steps. For a fresh checkout with Elan, run `lake exe cache get` followed by `make lean`. This builds the [library](CountingColoring.lean) and runs the [axiom audit](Audit.lean).
+[The Lean proof guide](LEAN.md) explains the theorems, proof structure and cost model. For a fresh checkout with Elan, run `lake exe cache get` followed by `make lean`. This builds the [library](CountingColoring.lean) and runs the [axiom audit](Audit.lean).
 
-[`Exec.correct`](CountingColoring/Executable.lean) proves finite termination and one-sided accuracy of an executable rational estimator for $q>D$. The fallback may enumerate the entire graph. A uniform bound on the successful radius relies on conditional influence decay. The four-variable inequality (6.2) is [proved in Lean](CountingColoring/Certificate.lean). The proposed FPTAS at $q\ge 1.44D$ still requires the [local estimates](CountingColoring/Reduction.lean) to discharge the hypothesis in [the measured runtime theorem](CountingColoring/MeasuredTime.lean).
+[`CountingColoring.fptas`](CountingColoring/FPTAS.lean) proves the theorem for sufficiently large fixed $D$ and every fixed $q$ with $36D\le25q$. The [expanded statement and executable](CountingColoring/CountingTheorem.lean) give $Z\le\widehat Z\le(1+\varepsilon)Z$ for rational $0<\varepsilon<1$. The polynomial work bound uses an explicit [graph-query and rational arithmetic model](CountingColoring/Memo.lean). The [audit of intermediate computations](CountingColoring/RawWork.lean) includes unsuccessful radii and recursive linear programs. The proof includes the [four-variable inequality](CountingColoring/Certificate.lean) and derives the [uniform response bound](CountingColoring/UniformResponses.lean) used by the algorithm.
 
 ## Small example
 

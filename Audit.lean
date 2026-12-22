@@ -54,3 +54,16 @@ run_cmd do
 #print axioms CountingColoring.Cavity.LocalStar.list
 #print axioms CountingColoring.Cavity.star
 #print axioms CountingColoring.HC.exp_tail
+
+#print axioms CountingColoring.Cavity.partition_bound
+#print axioms CountingColoring.Cavity.palette_threshold
+#print axioms CountingColoring.uniform_inputs
+#print axioms CountingColoring.uniform_list_bound
+#print axioms CountingColoring.local_estimates
+#print axioms CountingColoring.uniform_responses
+#print axioms CountingColoring.bounded_radius
+#print axioms CountingColoring.countColorings_correct
+#print axioms CountingColoring.counting_colorings
+#print axioms CountingColoring.Memo.all_raw_widths
+#print axioms CountingColoring.Memo.audited_of_responses
+#print axioms CountingColoring.fptas
