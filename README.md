@@ -1,6 +1,6 @@
 # Counting proper colorings
 
-[Read the paper (PDF)](counting-coloring.pdf) · [Open the LaTeX source](counting-coloring.tex) · [Verification code](research/)
+[Read the paper (PDF)](counting-coloring.pdf) · [Open the LaTeX source](counting-coloring.tex) · [Python checks](research/) · [Lean verification](LEAN.md)
 
 **Research draft for review.** The manuscript proposes a deterministic fully polynomial-time approximation scheme for counting proper $q$-colorings of any graph of maximum degree at most $D$, for sufficiently large fixed $D$ and fixed $q \ge 1.44D$. The estimate lies between the true count and $(1+\varepsilon)$ times that count. The polynomial exponent can depend on both $D$ and $q$.
 
@@ -34,6 +34,12 @@ The first command builds `counting-coloring.pdf`. The second performs the follow
 | [check_general_lfp.py](research/check_general_lfp.py) | Checks 228 intervals on all 76 labeled graphs through four vertices, five adaptive examples, the five-cycle table and a forced radius increase. See the [counting report](research/general-lfp-tests.json). |
 
 The checks cover the specified inequalities and finite examples. The analytic proof requires separate review.
+
+### Lean 4
+
+[The Lean proof guide](LEAN.md) explains the statements, hypotheses and remaining steps. For a fresh checkout with Elan, run `lake exe cache get` followed by `make lean`. This builds the [library](CountingColoring.lean) and runs the [axiom audit](Audit.lean).
+
+[`Adaptive.correct`](CountingColoring/Adaptive.lean) proves finite termination and one-sided accuracy for $q>D$. The fallback may enumerate the entire graph. A uniform bound on the successful radius relies on conditional influence decay. The proposed FPTAS at $q\ge 1.44D$ still requires a proof of this decay and the running time in Lean.
 
 ## Small example
 

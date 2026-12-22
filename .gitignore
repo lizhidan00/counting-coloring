@@ -15,3 +15,6 @@ __pycache__/
 *.toc
 *.synctex.gz
 *.synctex(busy)
+
+# Local Lean dependencies and build products
+/.lake/

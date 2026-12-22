@@ -1,4 +1,4 @@
-.PHONY: all paper check
+.PHONY: all paper check lean
 all: paper check
 
 paper:
@@ -13,3 +13,7 @@ check:
 	python3 -B research/check_general_lfp.py > "$$work/tests.json"; \
 	cmp "$$work/tests.json" research/general-lfp-tests.json; \
 	echo 'Both JSON reports match the checked-in files.'
+
+lean:
+	lake build
+	lake env lean Audit.lean
