@@ -23,3 +23,10 @@ public import CountingColoring.Separation
 public import CountingColoring.Sphere
 public import CountingColoring.Squares
 public import CountingColoring.Star
+public import CountingColoring.CavityStar
+public import CountingColoring.SiteEstimate
+public import CountingColoring.MeasuredTime
+public import CountingColoring.TableauWidth
+public import CountingColoring.GeneratorEmpty
+public import CountingColoring.Erasure
+public import CountingColoring.IndepTail

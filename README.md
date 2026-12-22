@@ -39,7 +39,7 @@ The checks cover the specified inequalities and finite examples. The analytic pr
 
 [The Lean proof guide](LEAN.md) explains the statements, hypotheses and remaining steps. For a fresh checkout with Elan, run `lake exe cache get` followed by `make lean`. This builds the [library](CountingColoring.lean) and runs the [axiom audit](Audit.lean).
 
-[`Exec.correct`](CountingColoring/Executable.lean) proves finite termination and one-sided accuracy of an executable rational estimator for $q>D$. The fallback may enumerate the entire graph. A uniform bound on the successful radius relies on conditional influence decay. The four-variable inequality (6.2) is [proved in Lean](CountingColoring/Certificate.lean). The proposed FPTAS at $q\ge 1.44D$ still requires the [local estimates](CountingColoring/Reduction.lean) and a complete bound on bit work.
+[`Exec.correct`](CountingColoring/Executable.lean) proves finite termination and one-sided accuracy of an executable rational estimator for $q>D$. The fallback may enumerate the entire graph. A uniform bound on the successful radius relies on conditional influence decay. The four-variable inequality (6.2) is [proved in Lean](CountingColoring/Certificate.lean). The proposed FPTAS at $q\ge 1.44D$ still requires the [local estimates](CountingColoring/Reduction.lean) to discharge the hypothesis in [the measured runtime theorem](CountingColoring/MeasuredTime.lean).
 
 ## Small example
 

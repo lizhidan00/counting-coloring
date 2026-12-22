@@ -128,8 +128,12 @@ radius. The proof sums conditional expectations over disjoint shells.
 [Complexity](CountingColoring/Complexity.lean) and [Estimator](CountingColoring/Estimator.lean)
 give explicit depth, call count, bit width and work bounds under a
 response bound. The work statement uses a tabulation model with
-polynomial local charges. It is separate from the semantic proof of
-`Exec.correct`.
+polynomial local charges. [Memo](CountingColoring/Memo.lean) implements
+the tabulation, [TableauWidth](CountingColoring/TableauWidth.lean)
+bounds intermediate coefficients, and [MeasuredTime](CountingColoring/MeasuredTime.lean)
+proves `Memo.polynomial_of_responses`. The work bound applies to the
+specified dense-table and rational arithmetic cost model. It does
+not measure Lean VM instructions.
 
 ## Analytic estimates
 
@@ -154,14 +158,21 @@ polynomial local charges. It is separate from the semantic proof of
   Python output. [Star](CountingColoring/Star.lean) transfers $999/1000$
   to $1999/2000$ allowing explicit errors of $10^{-6}$.
 
+- [SiteLaw](CountingColoring/SiteLaw.lean) counts fibers of the deletion
+  map. [Tilt](CountingColoring/Tilt.lean) and [SiteEstimate](CountingColoring/SiteEstimate.lean)
+  control its inverse-availability tilt by projected moments.
+  Together with [CavityStability](CountingColoring/CavityStability.lean)
+  this proves `Cavity.shifts_threshold` at every reachable state.
+- [HardCoreFlow](CountingColoring/HardCoreFlow.lean) constructs the
+  deletion flow. [GeneratorEmpty](CountingColoring/GeneratorEmpty.lean)
+  proves the empty-set inequality and [CavityStar](CountingColoring/CavityStar.lean)
+  reduces the star estimate to the palette and partition-function bounds.
+  [IndepTail](CountingColoring/IndepTail.lean) controls independent-set
+  weights from a bound on the weighted nonedge pairs.
+
 ## Open obligations
 
-The current reduction has an explicit premise, `LocalEstimates`.
-Open [CavityList](CountingColoring/CavityList.lean) for `Inputs`,
-`Shifts` and `Rows`, and [Star](CountingColoring/Star.lean) for
-`StarInputs`. These require the one-step stability bounds and the
-graph-specific Poisson and star estimates, including the erasure
-comparison and the deletion-flow construction. Proving these estimates
-uniformly in graph size and accounting for the local bit work are
-necessary to finish the FPTAS proof. No such hypothesis is introduced
-as an axiom.
+The reduction still has an explicit premise, `LocalEstimates`.
+The center palette estimate and the bound on the empty-set coefficient
+for each exterior need to be connected to the finite star parameters.
+The final assembly must give constants uniform in the number of vertices.

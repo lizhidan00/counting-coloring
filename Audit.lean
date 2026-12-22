@@ -45,3 +45,12 @@ run_cmd do
 #print axioms CountingColoring.Transport.uniform_of_list
 #print axioms CountingColoring.Exec.correct
 #print axioms CountingColoring.LocalEstimates.estimator
+#print axioms CountingColoring.HC.Gen.empty
+#print axioms CountingColoring.HC.Gen.deletion
+#print axioms CountingColoring.HC.Flow.cost
+#print axioms CountingColoring.Memo.tableau_precision
+#print axioms CountingColoring.Memo.polynomial_of_responses
+#print axioms CountingColoring.Cavity.shifts_threshold
+#print axioms CountingColoring.Cavity.LocalStar.list
+#print axioms CountingColoring.Cavity.star
+#print axioms CountingColoring.HC.exp_tail
