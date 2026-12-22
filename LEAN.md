@@ -1,8 +1,10 @@
 # Lean verification
 
-The central theorem is [`CountingColoring.Adaptive.correct`](CountingColoring/Adaptive.lean).
-It proves termination and one-sided accuracy of the mathematical sphere
-recursion on finite graphs. **A polynomial running time at $q\ge 1.44D$ remains
+[`CountingColoring.Exec.correct`](CountingColoring/Executable.lean) proves
+finite termination and one-sided accuracy for an executable, rational
+estimator. [`LocalEstimates.estimator`](CountingColoring/Reduction.lean)
+reduces the size-independent radius, output width and polynomial work
+estimates to explicit finite-graph hypotheses. **A polynomial running time at $q\ge 1.44D$ remains
 unproved in Lean.** The fallback radius can include the entire graph.
 
 ## Reproduce the checks
@@ -23,11 +25,17 @@ of theorem declarations in the imported `CountingColoring` namespace, including
 generated declarations. It fails on any axiom outside `propext`,
 `Classical.choice` and `Quot.sound`. The finite sign test `Deletion.grid` uses
 kernel reduction and has no axiom dependencies. The audit also prints the
-dependencies of selected results. To inspect an individual statement,
+dependencies of selected results. The final command runs
+[executable tests](ExecutableTest.lean) on the empty graph and a single
+edge. The first build also checks the four-variable subdivision in the
+kernel. This can take several minutes. To inspect an individual statement,
 create a file containing the commands below and run `lake env lean` on it.
 
 ```lean
 import CountingColoring
+#check CountingColoring.Exec.correct
+#check CountingColoring.LocalEstimates.estimator
+#print CountingColoring.Cavity.Inputs
 #check CountingColoring.Adaptive.correct
 #check CountingColoring.Adaptive.uniform_index
 #print CountingColoring.Program.Good
@@ -101,20 +109,59 @@ checker correct. Applying it to $-M P_{hj}-1$ proves strict negativity
 for **all $x\ge0$**. The tail estimate in the deletion argument still
 requires $x\le5/2$. No polynomial coefficients are imported from Python.
 
-## Work still needed for the FPTAS
+## From an input graph to a rational count
 
-- Derive uniform conditional influence for the stated range of $D,q$,
-  including the transport coupling, cavity stability, erasure law,
-  palette evolution and quantitative star inequalities.
-- Instantiate the finite hard-core identities, deletion transition
-  bounds and Poisson hypotheses for the full collection of graph layers.
-- Formalize the four-variable bound of Section 6. The
-  [Appendix A checker](research/certify_general_lfp.py) and its
-  [913,014 accepted boxes](research/general-lfp-certificate.json) are
-  checked separately by `make check`. This calculation is distinct
-  from the polynomial signs of Section 5.
-- Prove an implementation realizes the mathematical intervals, including
-  local enumeration, rational linear programming, bit lengths and time
-  bounds. The present definitions use finite sets of solutions,
-  classical choice and real infima and suprema. The
-  [Python solver](research/general_lfp.py) is tested separately.
+[Greedy](CountingColoring/Greedy.lean) constructs a witness.
+[LocalEnumeration](CountingColoring/LocalEnumeration.lean) counts compatible
+interior assignments and checks feasibility locally. The executable
+[Fourier–Motzkin solver](CountingColoring/Elimination.lean) projects rational
+constraints, preserving exact real feasibility. [RationalNode](CountingColoring/RationalNode.lean)
+identifies the extrema. [Executable](CountingColoring/Executable.lean)
+implements the recursion with partial assignments, rational comparisons
+and a search for the first passing radius. `Exec.correct` holds for all
+$q>D$ with rational tolerance in $(0,1]$.
+
+[Transport](CountingColoring/Transport.lean), [TransportTV](CountingColoring/TransportTV.lean)
+and [TransportLists](CountingColoring/TransportLists.lean) prove the
+implication from uniform responses on list instances to a fixed working
+radius. The proof sums conditional expectations over disjoint shells.
+[Complexity](CountingColoring/Complexity.lean) and [Estimator](CountingColoring/Estimator.lean)
+give explicit depth, call count, bit width and work bounds under a
+response bound. The work statement uses a tabulation model with
+polynomial local charges. It is separate from the semantic proof of
+`Exec.correct`.
+
+## Analytic estimates
+
+- [CavityGraph](CountingColoring/CavityGraph.lean) and
+  [CavityTree](CountingColoring/CavityTree.lean) compare the actual
+  coloring and hard-core recursions. The finite argument bounds the
+  errors uniformly in the depth of the tree, under one-step stability.
+  [CavityList](CountingColoring/CavityList.lean) proves the response
+  bound by induction on total degree, assuming the finite `Cavity.Inputs`.
+- [HardCore](CountingColoring/HardCore.lean), [Shape](CountingColoring/Shape.lean),
+  [Activity](CountingColoring/Activity.lean) and [Flow](CountingColoring/Flow.lean)
+  prove $\log Z\le\sum_i p_i f(S_i)$ on finite graphs with
+  nonnegative activities and $S_i\le 4$. A compact minimum argument
+  applied to the gap times $\exp(-\sum_i\lambda_i)$ avoids solving an ODE.
+- [Certificate](CountingColoring/Certificate.lean) proves the full
+  four-variable inequality (6.2) by exact subdivision. The independent
+  Lean proof uses [rational bounds](CountingColoring/Pade.lean) on the
+  exponential and logarithm with their errors certified by differentiation.
+  [BoxSound](CountingColoring/BoxSound.lean) connects the integer comparisons
+  to all real points of each box. [Grid](CountingColoring/Grid.lean) joins
+  1,338 subtrees checked by `decide +kernel`. This computation reads no
+  Python output. [Star](CountingColoring/Star.lean) transfers $999/1000$
+  to $1999/2000$ allowing explicit errors of $10^{-6}$.
+
+## Open obligations
+
+The current reduction has an explicit premise, `LocalEstimates`.
+Open [CavityList](CountingColoring/CavityList.lean) for `Inputs`,
+`Shifts` and `Rows`, and [Star](CountingColoring/Star.lean) for
+`StarInputs`. These require the one-step stability bounds and the
+graph-specific Poisson and star estimates, including the erasure
+comparison and the deletion-flow construction. Proving these estimates
+uniformly in graph size and accounting for the local bit work are
+necessary to finish the FPTAS proof. No such hypothesis is introduced
+as an axiom.

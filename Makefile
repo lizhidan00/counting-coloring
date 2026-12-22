@@ -17,3 +17,4 @@ check:
 lean:
 	lake build
 	lake env lean Audit.lean
+	lake env lean ExecutableTest.lean

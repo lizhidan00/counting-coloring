@@ -36,3 +36,12 @@ run_cmd do
 #print axioms CountingColoring.Palette.derivative_of_moments
 #print axioms CountingColoring.Poisson.covariance_inverse
 #print axioms CountingColoring.Response.no_large_witness
+
+#print axioms CountingColoring.Boxes.cube
+#print axioms CountingColoring.Scalar.bound
+#print axioms CountingColoring.Scalar.star_bounds
+#print axioms CountingColoring.HC.palette_bound
+#print axioms CountingColoring.Cavity.list_bound
+#print axioms CountingColoring.Transport.uniform_of_list
+#print axioms CountingColoring.Exec.correct
+#print axioms CountingColoring.LocalEstimates.estimator
